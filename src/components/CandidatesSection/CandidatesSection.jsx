@@ -7,7 +7,7 @@ const CandidatesSection = () => {
   return (
     <div className={styles.container}>
       <div className={styles.searchContainer}>
-        <h1 className={styles.title}>Find Candidates</h1>
+        {/* <h1 className={styles.title}>Find Candidates</h1> */}
         <SearchBar />
       </div>
       <CandidatesList />

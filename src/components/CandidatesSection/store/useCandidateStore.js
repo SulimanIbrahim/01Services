@@ -46,7 +46,6 @@ const useCandidateStore = create((set, get) => ({
     const filtered = query.trim() === '' 
       ? []
       : get().candidates.filter(candidate => 
-          candidate.name.toLowerCase().includes(query.toLowerCase()) ||
           candidate.role.toLowerCase().includes(query.toLowerCase())
         );
     set({ filteredCandidates: filtered });

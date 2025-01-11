@@ -7,15 +7,27 @@ const SearchBar = () => {
 
   return (
     <div className={styles.searchSection}>
-      <input
-        type="text"
-        className={styles.searchBar}
-        placeholder="Search candidates by name or role..."
-        value={searchQuery}
-        onChange={(e) => setSearchQuery(e.target.value)}
-      />
+      <div className={styles.contentWrapper}>
+        <div className={styles.searchContent}>
+          <h1 className={styles.mainTitle}>All Innovative Minds</h1>
+          <p className={styles.subTitle}>in One Place</p>
+          <div className={styles.searchBarWrapper}>
+            <input
+              type="text"
+              className={styles.searchBar}
+              placeholder="Search candidates keywords or role..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search candidates"
+            />
+          </div>
+        </div>
+        <div className={styles.imageSpace}>
+          {/* Space for future image */}
+        </div>
+      </div>
     </div>
   );
 };
 
-export default SearchBar; 
+export default SearchBar;
