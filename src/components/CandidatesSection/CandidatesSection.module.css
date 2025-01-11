@@ -1,0 +1,150 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.searchContainer {
+  text-align: center;
+  margin-bottom: 40px;
+  padding: 60px 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.title {
+  font-size: 32px;
+  color: #2c3e50;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+.searchSection {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.searchBar {
+  width: 100%;
+  padding: 15px 25px;
+  font-size: 18px;
+  border: 2px solid #e1e1e1;
+  border-radius: 30px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+.searchBar:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 15px rgba(0, 123, 255, 0.1);
+  background: white;
+}
+
+.candidatesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.candidateCard {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.candidateCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cardHeader {
+  margin-bottom: 15px;
+  border-bottom: 1px solid #eee;
+  padding-bottom: 15px;
+}
+
+.candidateName {
+  font-size: 20px;
+  color: #2c3e50;
+  margin: 0 0 5px 0;
+}
+
+.candidateRole {
+  font-size: 16px;
+  color: #666;
+  display: block;
+}
+
+.candidateEmail {
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.experienceItem {
+  margin-bottom: 15px;
+  padding: 10px;
+  background: #f8f9fa;
+  border-radius: 8px;
+}
+
+.companyName {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.position {
+  color: #666;
+  font-size: 14px;
+}
+
+.years {
+  color: #888;
+  font-size: 14px;
+}
+
+.noResults {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  .searchContainer {
+    padding: 40px 20px;
+  }
+
+  .title {
+    font-size: 24px;
+  }
+
+  .searchBar {
+    font-size: 16px;
+    padding: 12px 20px;
+  }
+} 
