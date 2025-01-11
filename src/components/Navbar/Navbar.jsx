@@ -1,13 +1,14 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import styles from './Navbar.module.css';
+import logo from '../../assets/208339073.png'
 
 const Navbar = () => {
   return (
     <nav className={styles.navbar}>
       <div className={styles.container}>
         <NavLink to="/candidates" className={styles.logo}>
-          Logo
+          <img src={logo} alt='logo' className={styles.logoImg}/>
         </NavLink>
         <div className={styles['nav-links']}>
           <NavLink 

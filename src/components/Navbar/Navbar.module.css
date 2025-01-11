@@ -22,6 +22,11 @@
     color: #2c3e50;
     text-decoration: none;
   }
+
+  .logoImg{
+    position: relative;
+    width: 25%;
+  }
   
   .nav-links {
     display: flex;
