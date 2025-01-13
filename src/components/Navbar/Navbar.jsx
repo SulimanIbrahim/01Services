@@ -1,56 +1,70 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { FaUsers, FaLaptopCode, FaLightbulb, FaInfoCircle, FaEnvelope } from 'react-icons/fa';
 import styles from './Navbar.module.css';
-import logo from '../../assets/208339073.png'
 
 const Navbar = () => {
+  const location = useLocation();
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  // Add scroll listener
+  React.useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <nav className={styles.navbar}>
-      <div className={styles.container}>
-        <NavLink to="/candidates" className={styles.logo}>
-          <img src={logo} alt='logo' className={styles.logoImg}/>
-        </NavLink>
-        <div className={styles['nav-links']}>
-          <NavLink 
+    <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
+      <div className={styles.navContent}>
+        <Link to="/" className={styles.logo}>
+          <span className={styles.logoText}>01</span>
+          Services
+        </Link>
+
+        <div className={styles.navLinks}>
+          <Link 
             to="/candidates" 
-            className={({ isActive }) => 
-              `${styles['nav-link']} ${isActive ? styles.active : ''}`
-            }
+            className={`${styles.navLink} ${location.pathname === '/candidates' ? styles.activeLink : ''}`}
           >
-            Candidates
-          </NavLink>
-          <NavLink 
+            <FaUsers className={styles.navIcon} />
+            <span>Candidates</span>
+          </Link>
+
+          <Link 
             to="/workshops" 
-            className={({ isActive }) => 
-              `${styles['nav-link']} ${isActive ? styles.active : ''}`
-            }
+            className={`${styles.navLink} ${location.pathname === '/workshops' ? styles.activeLink : ''}`}
           >
-            Workshops
-          </NavLink>
-          <NavLink 
+            <FaLaptopCode className={styles.navIcon} />
+            <span>Workshops</span>
+          </Link>
+
+          <Link 
             to="/innovation-hub" 
-            className={({ isActive }) => 
-              `${styles['nav-link']} ${isActive ? styles.active : ''}`
-            }
+            className={`${styles.navLink} ${location.pathname === '/innovation-hub' ? styles.activeLink : ''}`}
           >
-            Innovation Hub
-          </NavLink>
-          <NavLink 
+            <FaLightbulb className={styles.navIcon} />
+            <span>Innovation Hub</span>
+          </Link>
+
+          <Link 
             to="/about" 
-            className={({ isActive }) => 
-              `${styles['nav-link']} ${isActive ? styles.active : ''}`
-            }
+            className={`${styles.navLink} ${location.pathname === '/about' ? styles.activeLink : ''}`}
           >
-            About
-          </NavLink>
-          <NavLink 
+            <FaInfoCircle className={styles.navIcon} />
+            <span>About</span>
+          </Link>
+
+          <Link 
             to="/contact" 
-            className={({ isActive }) => 
-              `${styles['nav-link']} ${isActive ? styles.active : ''}`
-            }
+            className={`${styles.navLink} ${location.pathname === '/contact' ? styles.activeLink : ''}`}
           >
-            Contact
-          </NavLink>
+            <FaEnvelope className={styles.navIcon} />
+            <span>Contact</span>
+          </Link>
         </div>
       </div>
     </nav>

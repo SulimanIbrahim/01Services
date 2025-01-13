@@ -1,0 +1,361 @@
+.heroSection {
+  background: linear-gradient(135deg, #155f5d, #1a2b3c);
+  padding: 4rem 2rem;
+  min-height: 600px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Add floating circles */
+.heroSection::before,
+.heroSection::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  filter: blur(20px);
+}
+
+/* Large circle */
+.heroSection::before {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -100px;
+  animation: floatLarge 20s infinite linear;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Medium circle */
+.heroSection::after {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  left: -100px;
+  animation: floatMedium 15s infinite linear;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes floatLarge {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-50px, 50px) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+@keyframes floatMedium {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(50px, -30px) rotate(-180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-360deg);
+  }
+}
+
+.serviceIcons {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  width: 100%;
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+
+.iconBox {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.iconBox:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.icon {
+  font-size: 2rem;
+  color: white;
+}
+
+.iconBox span {
+  color: white;
+  font-size: 0.9rem;
+}
+
+.searchContent {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.mainTitle {
+  color: white;
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 2;
+}
+
+.subTitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.2rem;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.searchContainer {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 2rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.searchForm {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.inputGroup {
+  flex: 1;
+  position: relative;
+}
+
+.inputGroup input {
+  width: 100%;
+  padding: 1.2rem 1.5rem;
+  padding-left: 3rem; /* Space for the search icon */
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  color: #1a2b3c;
+  transition: all 0.3s ease;
+}
+
+.inputGroup::before {
+  content: '🔍';
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.2rem;
+  color: #155f5d;
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.inputGroup input:focus {
+  outline: none;
+  border-color: #155f5d;
+  box-shadow: 0 0 0 4px rgba(21, 95, 93, 0.1);
+  background: white;
+}
+
+.inputGroup input::placeholder {
+  color: #8895a7;
+}
+
+.searchButton {
+  padding: 1.2rem 2rem;
+  background: #155f5d;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  box-shadow: 0 4px 15px rgba(21, 95, 93, 0.2);
+}
+
+.searchButton:hover {
+  background: #1a7573;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(21, 95, 93, 0.3);
+}
+
+.searchIcon {
+  font-size: 1.2rem;
+}
+
+.categories {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.categoryLabel {
+  color: rgba(255, 255, 255, 0.9);
+  margin-right: 1rem;
+  font-weight: 500;
+}
+
+.categoryTags {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.categoryTag {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.7rem 1.5rem;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.categoryTag:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.searchStats {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 2rem 1rem;
+    padding-top: 100px;
+  }
+
+  .mainTitle {
+    font-size: 2rem;
+  }
+
+  .serviceIcons {
+    gap: 1rem;
+  }
+
+  .searchForm {
+    flex-direction: column;
+  }
+
+  .searchButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .inputGroup input {
+    text-align: center;
+    padding-left: 1.5rem;
+  }
+
+  .inputGroup::before {
+    display: none;
+  }
+
+  .iconBox {
+    padding: 1rem;
+  }
+
+  .icon {
+    font-size: 1.5rem;
+  }
+}
+
+/* Fade in animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Add floating particles */
+.particles {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  animation: particleFloat 15s infinite linear;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(100vw, -100vh);
+  }
+}
+
+.browseAllButton {
+  margin-top: 2rem;
+  padding: 1rem 3rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.browseAllButton:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+} 

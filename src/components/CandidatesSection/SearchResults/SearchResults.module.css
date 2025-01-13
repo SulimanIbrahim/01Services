@@ -1,0 +1,362 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #155f5d, #1a2b3c);
+  padding: 1.5rem;
+  padding-top: 35px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Add floating background elements similar to main page */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  filter: blur(20px);
+  z-index: 0;
+}
+
+.container::before {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -100px;
+  animation: floatLarge 20s infinite linear;
+}
+
+.container::after {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+  left: -100px;
+  animation: floatMedium 15s infinite linear;
+}
+
+.header {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  padding: 0.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.backButton {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.backButton:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.resultsContainer {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 1.5rem;
+  flex: 1;
+  min-height: 0;
+}
+
+.listSection {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  overflow-y: auto;
+  height: calc(100vh - 200px);
+  position: relative;
+}
+
+.resultsHeader {
+  margin-bottom: 1.5rem;
+  /* position: sticky; */
+  /* top: 0; */
+  /* background: inherit; */
+  /* backdrop-filter: blur(10px); */
+  padding: 0.5rem 0;
+  z-index: 1;
+}
+
+.resultsTitle {
+  color: white;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.resultsCount {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+/* Add subtle divider */
+.listSection::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.1),
+    transparent
+  );
+}
+
+.candidateCard {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  animation: fadeIn 0.5s ease;
+}
+
+.candidateCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.candidateCard.selected {
+  border-color: #155f5d;
+  background: white;
+  transform: scale(1.02);
+}
+
+.cardContent {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.cardPhoto {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #155f5d;
+}
+
+.cardInfo {
+  flex: 1;
+}
+
+.cardName {
+  font-size: 1.2rem;
+  color: #1a2b3c;
+  margin-bottom: 0.3rem;
+}
+
+.cardRole {
+  color: #155f5d;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.cardLocation {
+  color: #666;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cardSkills {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.skillTag {
+  background: rgba(21, 95, 93, 0.1);
+  color: #155f5d;
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.previewSection {
+  background: white;
+  border-radius: 12px;
+  height: calc(100vh - 200px);
+  position: relative;
+  overflow-y: auto;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.candidatePhoto {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #155f5d;
+  margin-bottom: 1.5rem;
+}
+
+.candidateName {
+  font-size: 1.8rem;
+  color: #1a2b3c;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.candidateRole {
+  color: #155f5d;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.aboutSection {
+  width: 100%;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+}
+
+.aboutSection h3 {
+  color: #1a2b3c;
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+.aboutSection p {
+  color: #4a5568;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.downloadButton {
+  background: #155f5d;
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: auto;
+  width: auto;
+}
+
+.downloadButton:hover {
+  background: #1a7573;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(21, 95, 93, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatLarge {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-50px, 50px) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+@keyframes floatMedium {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(50px, -30px) rotate(-180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-360deg);
+  }
+}
+
+/* Scrollbar styling */
+.listSection::-webkit-scrollbar,
+.previewSection::-webkit-scrollbar {
+  width: 8px;
+}
+
+.listSection::-webkit-scrollbar-track,
+.previewSection::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.listSection::-webkit-scrollbar-thumb,
+.previewSection::-webkit-scrollbar-thumb {
+  background: rgba(21, 95, 93, 0.5);
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .resultsContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .previewSection {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .previewSection.visible {
+    transform: translateX(0);
+  }
+} 

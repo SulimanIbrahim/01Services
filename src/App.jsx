@@ -1,25 +1,23 @@
 import React from 'react';
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
-import CandidatesSection from './components/CandidatesSection/CandidatesSection';
-import WorkshopSection from './components/WorkshopSection/WorkshopSection';
-import InnovationHub from './components/InnovationHub/InnovationHub';
-import About from './pages/About';
-import Contact from './pages/Contact';
+import SearchBar from './components/CandidatesSection/SearchBar/SearchBar';
+import SearchResults from './components/CandidatesSection/SearchResults/SearchResults';
+import styles from './App.module.css';
 
 function App() {
   return (
     <Router>
-      <div className="App">
+      <div className={styles.app}>
         <Navbar />
-        <Routes>
-          <Route path="/" element={<Navigate to="/candidates" replace />} />
-          <Route path="/candidates" element={<CandidatesSection />} />
-          <Route path="/workshops" element={<WorkshopSection />} />
-          <Route path="/innovation-hub" element={<InnovationHub />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+        <main className={styles.mainContent}>
+          <Routes>
+            <Route path="/" element={<SearchBar />} />
+            <Route path="/candidates" element={<SearchBar />} />
+            <Route path="/candidates/search" element={<SearchResults />} />
+            {/* Add other routes */}
+          </Routes>
+        </main>
       </div>
     </Router>
   );

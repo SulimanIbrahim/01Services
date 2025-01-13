@@ -4,58 +4,70 @@ const mockCandidates = [
   {
     id: 1,
     name: 'John Doe',
-    role: 'Software Engineer',
-    email: 'john@example.com',
+    role: 'Senior Software Engineer',
+    photo: 'https://randomuser.me/api/portraits/men/1.jpg',
     experience: [
       {
-        company: 'Tech Corp',
-        position: 'Senior Developer',
-        years: '2020-2023',
+        company: 'Google',
+        position: 'Software Engineer',
+        years: '2020-2023'
       },
       {
-        company: 'StartUp Inc',
+        company: 'Microsoft',
         position: 'Junior Developer',
-        years: '2018-2020',
+        years: '2018-2020'
       }
-    ]
+    ],
+    about: 'Experienced software engineer with a strong background in full-stack development.',
+    location: 'Boston',
+    skills: ['React', 'Node.js', 'Python', 'AWS'],
+    cv: '#'
   },
   {
     id: 2,
     name: 'Jane Smith',
-    role: 'Product Manager',
-    email: 'jane@example.com',
+    role: 'UX Designer',
+    photo: 'https://randomuser.me/api/portraits/women/1.jpg',
     experience: [
       {
-        company: 'Product Co',
-        position: 'Senior PM',
-        years: '2019-2023',
+        company: 'Apple',
+        position: 'Senior UX Designer',
+        years: '2019-2023'
       }
-    ]
-  },
-  // Add more mock candidates as needed
+    ],
+    about: 'Creative UX designer with 6+ years of experience.',
+    location: 'New York',
+    skills: ['Figma', 'Adobe XD', 'Sketch'],
+    cv: '#'
+  }
 ];
 
-const useCandidateStore = create((set, get) => ({
+const useCandidateStore = create((set) => ({
   candidates: mockCandidates,
+  filteredCandidates: mockCandidates,
   searchQuery: '',
-  filteredCandidates: [],
-  selectedCandidate: null,
-
+  
   setSearchQuery: (query) => {
-    set({ searchQuery: query });
-    const filtered = query.trim() === '' 
-      ? []
-      : get().candidates.filter(candidate => 
-          candidate.role.toLowerCase().includes(query.toLowerCase())
-        );
-    set({ filteredCandidates: filtered });
-  },
+    console.log('Setting search query:', query);
+    if (query === 'all') {
+      set({ 
+        searchQuery: query,
+        filteredCandidates: mockCandidates
+      });
+      return;
+    }
 
-  selectCandidate: (candidateId) => {
+    const filtered = mockCandidates.filter(candidate => 
+      candidate.name.toLowerCase().includes(query.toLowerCase()) ||
+      candidate.role.toLowerCase().includes(query.toLowerCase())
+    );
+
+    console.log('Filtered results:', filtered);
     set({ 
-      selectedCandidate: get().candidates.find(c => c.id === candidateId) 
+      searchQuery: query,
+      filteredCandidates: filtered
     });
-  }
+  },
 }));
 
 export default useCandidateStore; 

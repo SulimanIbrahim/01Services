@@ -1,0 +1,134 @@
+.filterBar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  /* flex-wrap: nowrap; */
+  /* max-width: 600px; */
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: white;
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.filterIcon {
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.filterGroup {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.filterItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  padding: 0 0.5rem;
+  height: 32px;
+}
+
+.filterItem label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.fieldIcon {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-right: 0.3rem;
+}
+
+.filterItem select {
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 0.85rem;
+  padding: 0 1.2rem 0 0.2rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 0.7rem;
+  width: 110px;
+}
+
+/* Custom styling for select options */
+.filterItem select option {
+  background: white;
+  color: #1a2b3c;
+  padding: 0.8rem;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .filterBar {
+    padding: 1rem;
+  }
+
+  .filterGroup {
+    gap: 1rem;
+  }
+
+  .filterItem {
+    min-width: 100%;
+  }
+}
+
+/* Hover effects */
+.filterItem:hover label {
+  color: white;
+}
+
+.filterItem:hover .fieldIcon {
+  color: white;
+  transform: scale(1.1);
+  transition: all 0.3s ease;
+}
+
+/* Active state for the filter bar */
+.filterBar:focus-within {
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom scrollbar for select dropdowns */
+.filterItem select::-webkit-scrollbar {
+  width: 8px;
+}
+
+.filterItem select::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.filterItem select::-webkit-scrollbar-thumb {
+  background: rgba(21, 95, 93, 0.5);
+  border-radius: 4px;
+} 
