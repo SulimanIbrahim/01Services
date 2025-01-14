@@ -16,7 +16,7 @@
   content: '';
   position: absolute;
   border-radius: 50%;
-  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  background: linear-gradient(45deg, rgb(255 255 255 / 34%), rgba(255, 255, 255, 0.05));
   filter: blur(20px);
 }
 

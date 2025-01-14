@@ -1,0 +1,147 @@
+import React, { useState } from 'react';
+import styles from './Workshops.module.css';
+import Modal from './Modal';
+import { FaGraduationCap, FaUsers, FaClock } from 'react-icons/fa';
+
+const workshops = [
+  {
+    id: 1,
+    title: "Generative AI & Prompt Engineering Bootcamp",
+    shortDescription: "Master AI fundamentals and prompt engineering techniques",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995",
+    fullDetails: {
+      programName: "Generative AI & Prompt Engineering Bootcamp",
+      learningOutcomes: [
+        "Understand the basic principles of AI, Generative AI and Prompt Engineering",
+        "Explore real-world applications of AI and Prompt Engineering",
+        "Develop curiosity and creativity in using AI and Prompt Engineering"
+      ],
+      learningStyle: "Hands-On Learning Approach",
+      learnByDoing: "Students will master AI fundamentals, generative AI, and prompt engineering. They will create their own prompts and design unique approaches.",
+      sessions: [
+        {
+          title: "Session 1: Introduction to Generative AI (90 minutes)",
+          topics: [
+            "Introduction to Generative AI: What is it and why it important?",
+            "Basics of Prompt Engineering: Understanding how prompts work",
+            "Exploring simple Generative AI models and their applications"
+          ]
+        },
+        {
+          title: "Session 2: Tools and Applications (90 minutes)",
+          topics: [
+            "Introduction to user-friendly tools for Generative AI",
+            "Image and text generation tools",
+            "Speech to Text conversion tools",
+            "Hands-on activities and guided exercises"
+          ]
+        },
+        {
+          title: "Session 3: Real-world Applications (90 minutes)",
+          topics: [
+            "Practical applications and resources",
+            "Real-world applications in art, storytelling, and creative fields",
+            "Exploring AI-driven creativity"
+          ]
+        }
+      ],
+      language: "Basic English",
+      targetAudience: "High school students with an interest in technology and AI"
+    }
+  }
+  // Add more workshops as needed
+];
+
+const Workshops = () => {
+  const [selectedWorkshop, setSelectedWorkshop] = useState(null);
+
+  const handleCardClick = (workshop) => {
+    setSelectedWorkshop(workshop);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedWorkshop(null);
+  };
+
+  return (
+    <div className={styles.pageWrapper}>
+      <div className={styles.heroSection}>
+        <div className={styles.heroContent}>
+          <h1>Transform Your Skills</h1>
+          <p>Join our innovative workshops and stay ahead in the tech industry</p>
+        </div>
+        <div className={styles.statsContainer}>
+          <div className={styles.statItem}>
+            <FaGraduationCap className={styles.statIcon} />
+            <div>
+              <h3>500+</h3>
+              <p>Graduates</p>
+            </div>
+          </div>
+          <div className={styles.statItem}>
+            <FaUsers className={styles.statIcon} />
+            <div>
+              <h3>50+</h3>
+              <p>Expert Mentors</p>
+            </div>
+          </div>
+          <div className={styles.statItem}>
+            <FaClock className={styles.statIcon} />
+            <div>
+              <h3>1000+</h3>
+              <p>Training Hours</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className={styles.container}>
+        <div className={styles.sectionHeader}>
+          <h2>Available Workshops</h2>
+          <p>Choose from our carefully curated selection of tech workshops</p>
+        </div>
+
+        <div className={styles.cardsGrid}>
+          {workshops.map((workshop) => (
+            <div
+              key={workshop.id}
+              className={styles.card}
+              onClick={() => handleCardClick(workshop)}
+            >
+              <div className={styles.cardImage}>
+                <img src={workshop.image} alt={workshop.title} />
+                <div className={styles.cardOverlay}>
+                  <span>Learn More</span>
+                </div>
+              </div>
+              <div className={styles.cardContent}>
+                <div className={styles.cardBadge}>Featured</div>
+                <h2>{workshop.title}</h2>
+                <p>{workshop.shortDescription}</p>
+                <div className={styles.cardFooter}>
+                  <span>Duration: 4.5 hours</span>
+                  <span>•</span>
+                  <span>Live Sessions</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className={styles.ctaSection}>
+        <div className={styles.ctaContent}>
+          <h2>Can't find what you're looking for?</h2>
+          <p>We're constantly adding new workshops. Drop us a line and we'll notify you of new additions.</p>
+          <button className={styles.ctaButton}>Notify Me</button>
+        </div>
+      </div>
+
+      {selectedWorkshop && (
+        <Modal workshop={selectedWorkshop} onClose={handleCloseModal} />
+      )}
+    </div>
+  );
+};
+
+export default Workshops; 

@@ -3,6 +3,10 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
 import SearchBar from './components/CandidatesSection/SearchBar/SearchBar';
 import SearchResults from './components/CandidatesSection/SearchResults/SearchResults';
+import Workshops from './components/WorkshopsSection/Workshops';
+import Registration from './components/WorkshopsSection/Registration/Registration';
+import About from './pages/About';
+import Contact from './pages/Contact';
 import styles from './App.module.css';
 
 function App() {
@@ -15,6 +19,10 @@ function App() {
             <Route path="/" element={<SearchBar />} />
             <Route path="/candidates" element={<SearchBar />} />
             <Route path="/candidates/search" element={<SearchResults />} />
+            <Route path="/workshops" element={<Workshops />} />
+            <Route path="/workshop-registration" element={<Registration />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
             {/* Add other routes */}
           </Routes>
         </main>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { FaUsers, FaLaptopCode, FaLightbulb, FaInfoCircle, FaEnvelope } from 'react-icons/fa';
+import { FaUsers, FaLaptopCode, FaLightbulb, FaInfoCircle, FaEnvelope, FaUserCircle } from 'react-icons/fa';
 import styles from './Navbar.module.css';
 
 const Navbar = () => {

@@ -2,58 +2,189 @@ import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import FilterBar from './FilterBar';
 import styles from './SearchResults.module.css';
+import { FaUserCircle } from 'react-icons/fa';
+import bachirCV from '../../../assets/CVs To Share June 2024/Bachir_Ammar_CV.pdf';
+import sumaiyaCV from '../../../assets/CVs To Share June 2024/Sumaiya Fathima_CV.pdf';
+import obadaCV from '../../../assets/CVs To Share June 2024/Obada_Outabachi_CV.pdf';
+import abdullohCV from '../../../assets/CVs To Share June 2024/Abdulloh Rashidov_CV.pdf';
+import abdullahCV from '../../../assets/CVs To Share June 2024/Abdullah Ghazi_CV.pdf';
+import aminaCV from '../../../assets/CVs To Share June 2024/Amina_Alnaqbi_CV.pdf';
+import syimykCV from '../../../assets/CVs To Share June 2024/Syimyk Zhakypov_CV.pdf';
+import mariamCV from '../../../assets/CVs To Share June 2024/Mariam Kovoor_CV.pdf';
+import alexandraCV from '../../../assets/CVs To Share June 2024/Alexandra_Ball_CV.pdf';
+import mustafaCV from '../../../assets/CVs To Share June 2024/Mustafa Radwan_CV.pdf';
 
-const mockCandidates = [
+
+const realCandidates = [
   {
     id: 1,
-    name: 'John Doe',
-    role: 'Senior Software Engineer',
-    photo: 'https://randomuser.me/api/portraits/men/1.jpg',
+    name: 'Bachir Ammar',
+    role: 'Software Engineer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=bachir",
     experience: [
       {
-        company: 'Google',
+        company: 'Previous Companies',
         position: 'Software Engineer',
-        years: '2020-2023'
+        years: '4+ years'
       }
     ],
-    about: 'Experienced software engineer with a strong background in full-stack development.',
-    location: 'Boston',
-    skills: ['React', 'Node.js', 'Python', 'AWS'],
-    cv: '#'
+    about: 'Experienced software engineer with expertise in full-stack development, focusing on React, Node.js, and cloud technologies. Strong problem-solving skills and experience in building scalable applications.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'Node.js', 'JavaScript', 'Python', 'MongoDB'],
+    cvPath: bachirCV
   },
   {
     id: 2,
-    name: 'Jane Smith',
-    role: 'DevOps Engineer',
-    photo: 'https://randomuser.me/api/portraits/women/1.jpg',
+    name: 'Sumaiya Fathima',
+    role: 'Software Developer | Instrumentation Engineer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=sumaiya",
     experience: [
       {
-        company: 'Amazon',
-        position: 'DevOps Engineer',
-        years: '2019-2023'
+        company: 'Previous Companies',
+        position: 'Software Developer',
+        years: '2+ years'
       }
     ],
-    about: 'DevOps engineer specializing in cloud infrastructure and automation.',
-    location: 'Seattle',
-    skills: ['Docker', 'Kubernetes', 'AWS', 'Jenkins'],
-    cv: '#'
+    about: 'Software Developer with a background in Instrumentation Engineering. Experienced in building responsive web applications and working with modern JavaScript frameworks.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'JavaScript', 'HTML/CSS', 'Python', 'SQL'],
+    cvPath: sumaiyaCV
   },
   {
     id: 3,
-    name: 'Mike Johnson',
+    name: 'Obada Outabachi',
     role: 'Full Stack Developer',
-    photo: 'https://randomuser.me/api/portraits/men/2.jpg',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=obada",
     experience: [
       {
-        company: 'Microsoft',
-        position: 'Software Developer',
-        years: '2018-2023'
+        company: 'Previous Companies',
+        position: 'Full Stack Developer',
+        years: '3+ years'
       }
     ],
-    about: 'Full stack developer with expertise in modern web technologies.',
-    location: 'San Francisco',
-    skills: ['React', 'Node.js', 'MongoDB', 'TypeScript'],
-    cv: '#'
+    about: 'Full Stack Developer with strong expertise in modern web technologies. Experienced in building end-to-end applications using React and Node.js ecosystem.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'Node.js', 'JavaScript', 'TypeScript', 'PostgreSQL'],
+    cvPath: obadaCV
+  },
+  {
+    id: 4,
+    name: 'Abdulloh Rashidov',
+    role: 'Frontend Developer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdulloh",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Frontend Developer',
+        years: '2+ years'
+      }
+    ],
+    about: 'Frontend Developer with expertise in React and modern JavaScript frameworks. Experienced in building responsive and user-friendly web applications.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'JavaScript', 'HTML/CSS', 'TypeScript', 'Redux'],
+    cvPath: abdullohCV
+  },
+  {
+    id: 5,
+    name: 'Abdullah Ghazi',
+    role: 'Software Engineer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdullah",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Software Engineer',
+        years: '3+ years'
+      }
+    ],
+    about: 'Software Engineer with strong background in full-stack development. Experienced in building scalable applications and working with modern technologies.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['JavaScript', 'Python', 'React', 'Node.js', 'SQL'],
+    cvPath: abdullahCV
+  },
+  {
+    id: 6,
+    name: 'Amina Alnaqbi',
+    role: 'Software Developer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=amina",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Software Developer',
+        years: '2+ years'
+      }
+    ],
+    about: 'Software Developer with experience in web development and application design. Strong problem-solving skills and attention to detail.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['Java', 'JavaScript', 'React', 'SQL', 'HTML/CSS'],
+    cvPath: aminaCV
+  },
+  {
+    id: 7,
+    name: 'Syimyk Zhakypov',
+    role: 'Full Stack Developer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=syimyk",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Full Stack Developer',
+        years: '3+ years'
+      }
+    ],
+    about: 'Full Stack Developer with expertise in both frontend and backend development. Experienced in building complete web applications from scratch.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'Node.js', 'MongoDB', 'JavaScript', 'Python'],
+    cvPath: syimykCV
+  },
+  {
+    id: 8,
+    name: 'Mariam Kovoor',
+    role: 'Software Engineer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=mariam",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Software Engineer',
+        years: '2+ years'
+      }
+    ],
+    about: 'Software Engineer with focus on web development and cloud technologies. Strong analytical skills and experience in agile development.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['JavaScript', 'React', 'AWS', 'Node.js', 'Python'],
+    cvPath: mariamCV
+  },
+  {
+    id: 9,
+    name: 'Alexandra Ball',
+    role: 'Frontend Developer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=alexandra",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Frontend Developer',
+        years: '3+ years'
+      }
+    ],
+    about: 'Frontend Developer specializing in creating responsive and intuitive user interfaces. Experienced in modern JavaScript frameworks and UI/UX principles.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'JavaScript', 'HTML/CSS', 'Vue.js', 'UI/UX'],
+    cvPath: alexandraCV
+  },
+  {
+    id: 10,
+    name: 'Mustafa Radwan',
+    role: 'Full Stack Developer',
+    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=mustafa",
+    experience: [
+      {
+        company: 'Previous Companies',
+        position: 'Full Stack Developer',
+        years: '4+ years'
+      }
+    ],
+    about: 'Full Stack Developer with extensive experience in web development. Skilled in both frontend and backend technologies with a focus on scalable solutions.',
+    location: 'Abu Dhabi, UAE',
+    skills: ['React', 'Node.js', 'JavaScript', 'Python', 'MongoDB'],
+    cvPath: mustafaCV
   }
 ];
 
@@ -70,7 +201,7 @@ const SearchResults = () => {
 
   useEffect(() => {
     if (!location.state) {
-      setFilteredCandidates(mockCandidates);
+      setFilteredCandidates(realCandidates);
       return;
     }
 
@@ -78,9 +209,9 @@ const SearchResults = () => {
     console.log('Search params:', { query, type });
 
     if (type === 'all') {
-      setFilteredCandidates(mockCandidates);
+      setFilteredCandidates(realCandidates);
     } else {
-      const filtered = mockCandidates.filter(candidate =>
+      const filtered = realCandidates.filter(candidate =>
         candidate.name.toLowerCase().includes((query || '').toLowerCase()) ||
         candidate.role.toLowerCase().includes((query || '').toLowerCase()) ||
         candidate.skills.some(skill => 
@@ -101,7 +232,7 @@ const SearchResults = () => {
 
   const handleFilterChange = (newFilters) => {
     setFilters(newFilters);
-    let filtered = [...mockCandidates];
+    let filtered = [...realCandidates];
 
     if (newFilters.role !== 'All') {
       filtered = filtered.filter(candidate => 
@@ -190,10 +321,15 @@ const SearchResults = () => {
               <p>{selectedCandidate.about}</p>
             </div>
 
-            <button className={styles.downloadButton}>
+            <button 
+              className={styles.downloadButton}
+              onClick={() => window.open(selectedCandidate.cvPath, '_blank')}
+            >
               Download CV
             </button>
           </div>
+        )} {!selectedCandidate && (
+          <p className={styles.NoPreview}>No Preview <br></br> Select Candidate </p>
         )}
       </div>
     </div>

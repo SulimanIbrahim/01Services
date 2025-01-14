@@ -1,0 +1,143 @@
+.pageContainer {
+  min-height: 100vh;
+  background: linear-gradient(to bottom, #f8fafc, #fff);
+  padding: 4rem 2rem;
+}
+
+.formWrapper {
+  max-width: 800px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.formHeader {
+  background: linear-gradient(135deg, #155f5d 0%, #242d31 100%);
+  color: white;
+  padding: 2rem;
+  text-align: center;
+}
+
+.formHeader h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.formHeader p {
+  margin: 0.5rem 0 0;
+  opacity: 0.9;
+}
+
+.form {
+  padding: 2rem;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.formGroup label {
+  font-weight: 500;
+  color: #374151;
+}
+
+.formGroup input {
+  padding: 0.75rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #6b46c1;
+}
+
+.phoneInput {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.countryCode {
+  background: #f3f4f6;
+  padding: 0.75rem;
+  border-radius: 8px;
+  color: #374151;
+  font-weight: 500;
+}
+
+.termsGroup {
+  margin: 2rem 0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 1.25rem;
+  height: 1.25rem;
+  cursor: pointer;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 1rem;
+  background: #367a78;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submitButton:hover {
+  background: #11403e;
+}
+
+.submitButton:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.successMessage {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #dcfce7;
+  color: #166534;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.errorMessage {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: #fee2e2;
+  color: #991b1b;
+  border-radius: 8px;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+} 
