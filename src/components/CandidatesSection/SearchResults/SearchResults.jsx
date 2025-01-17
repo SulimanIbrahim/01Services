@@ -21,6 +21,7 @@ const realCandidates = [
     name: 'Bachir Ammar',
     role: 'Software Engineer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=bachir",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=bachir2",
     experience: [
       {
         company: 'Previous Companies',
@@ -38,6 +39,7 @@ const realCandidates = [
     name: 'Sumaiya Fathima',
     role: 'Software Developer | Instrumentation Engineer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=sumaiya",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=sumaiya2",
     experience: [
       {
         company: 'Previous Companies',
@@ -55,6 +57,7 @@ const realCandidates = [
     name: 'Obada Outabachi',
     role: 'Full Stack Developer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=obada",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=obada2",
     experience: [
       {
         company: 'Previous Companies',
@@ -72,6 +75,7 @@ const realCandidates = [
     name: 'Abdulloh Rashidov',
     role: 'Frontend Developer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdulloh",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdulloh2",
     experience: [
       {
         company: 'Previous Companies',
@@ -89,6 +93,7 @@ const realCandidates = [
     name: 'Abdullah Ghazi',
     role: 'Software Engineer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdullah",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdullah2",
     experience: [
       {
         company: 'Previous Companies',
@@ -106,6 +111,7 @@ const realCandidates = [
     name: 'Amina Alnaqbi',
     role: 'Software Developer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=amina",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=amina2",
     experience: [
       {
         company: 'Previous Companies',
@@ -123,6 +129,7 @@ const realCandidates = [
     name: 'Syimyk Zhakypov',
     role: 'Full Stack Developer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=syimyk",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=syimyk2",
     experience: [
       {
         company: 'Previous Companies',
@@ -140,6 +147,7 @@ const realCandidates = [
     name: 'Mariam Kovoor',
     role: 'Software Engineer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=mariam",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=mariam2",
     experience: [
       {
         company: 'Previous Companies',
@@ -157,6 +165,7 @@ const realCandidates = [
     name: 'Alexandra Ball',
     role: 'Frontend Developer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=alexandra",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=alexandra2",
     experience: [
       {
         company: 'Previous Companies',
@@ -174,6 +183,7 @@ const realCandidates = [
     name: 'Mustafa Radwan',
     role: 'Full Stack Developer',
     photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=mustafa",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=mustafa2",
     experience: [
       {
         company: 'Previous Companies',
@@ -284,11 +294,24 @@ const SearchResults = () => {
                 onClick={() => handleCandidateSelect(candidate)}
               >
                 <div className={styles.cardContent}>
-                  <img 
-                    src={candidate.photo} 
-                    alt={candidate.name} 
-                    className={styles.cardPhoto}
-                  />
+                  <div className={styles.flipContainer}>
+                    <div className={styles.flipper}>
+                      <div className={styles.front}>
+                        <img 
+                          src={candidate.photo} 
+                          alt={candidate.name} 
+                          className={styles.cardPhoto}
+                        />
+                      </div>
+                      <div className={styles.back}>
+                        <img 
+                          src={candidate.photoBack} 
+                          alt={`${candidate.name} alternative`} 
+                          className={styles.cardPhoto}
+                        />
+                      </div>
+                    </div>
+                  </div>
                   <div className={styles.cardInfo}>
                     <h3 className={styles.cardName}>{candidate.name}</h3>
                     <p className={styles.cardRole}>{candidate.role}</p>

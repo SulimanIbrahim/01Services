@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaSearch, FaUsers, FaCode, FaGraduationCap } from 'react-icons/fa';
 import styles from './SearchBar.module.css';
+import video from '../../../assets/video2.mp4'
 
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -38,6 +39,17 @@ const SearchBar = () => {
 
   return (
     <div className={styles.heroSection}>
+      <video
+        autoPlay
+        loop
+        muted
+        playsInline
+        className={styles.backgroundVideo}
+      >
+        <source src={video} type="video/mp4" />
+        Your browser does not support the video tag.
+      </video>
+
       <div className={styles.serviceIcons}>
         <div className={styles.iconBox}>
           <FaUsers className={styles.icon} />
