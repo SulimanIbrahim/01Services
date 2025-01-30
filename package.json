@@ -42,5 +42,8 @@
       "last 1 safari version"
     ]
   },
-  "main": "src/index.jsx"
+  "main": "src/index.jsx",
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
 }
