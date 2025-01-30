@@ -4,6 +4,8 @@
   --accent: #4d4d4d;
   --text: #4e636d;
   --background: #1a1a1a;
+  --font-primary: 'League Spartan', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
 }
 
 .container {
@@ -72,6 +74,7 @@
   -webkit-text-fill-color: transparent;
   animation: shine 8s linear infinite;
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  font-family: var(--font-primary);
 }
 
 .subtitle {
@@ -81,6 +84,7 @@
   font-weight: 300;
   letter-spacing: 2px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  font-family: var(--font-secondary);
 }
 
 .techBadges {
@@ -101,6 +105,8 @@
   backdrop-filter: blur(5px);
   transition: all 0.3s ease;
   color: #ffffff;
+  font-family: var(--font-secondary);
+  font-weight: 500;
 }
 
 .techBadges span:hover {
@@ -131,12 +137,16 @@
   display: block;
   margin-bottom: 0.5rem;
   text-shadow: 0 0 10px rgba(0, 242, 254, 0.5);
+  font-family: var(--font-primary);
+  font-weight: 700;
 }
 
 .statItem p {
   font-size: 1rem;
   color: #ffffff;
   opacity: 0.9;
+  font-family: var(--font-secondary);
+  font-weight: 400;
 }
 
 .divider {
@@ -611,12 +621,16 @@
   font-size: 2.5rem;
   color: #155f5d;
   margin-bottom: 1rem;
+  font-family: var(--font-primary);
+  font-weight: 700;
 }
 
 .submissionContent > p {
   color: #4e636d;
   font-size: 1.1rem;
   margin-bottom: 3rem;
+  font-family: var(--font-secondary);
+  font-weight: 400;
 }
 
 .submissionForm {

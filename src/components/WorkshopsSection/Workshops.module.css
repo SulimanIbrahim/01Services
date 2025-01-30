@@ -4,12 +4,15 @@
 }
 
 .heroSection {
-  background: linear-gradient(135deg, #468984de 0%, #155f5d 100%);
-  padding: 2rem 2rem;
+  position: relative;
+  padding: 4rem 2rem;
   color: white;
   text-align: center;
-  position: relative;
   overflow: hidden;
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 .heroSection::before {
@@ -22,9 +25,36 @@
   background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
 }
 
+.videoBackground {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.videoBackground video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(4px) brightness(0.4);
+}
+
+.videoOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(21, 95, 93, 0.4);
+  z-index: 2;
+}
+
 .heroContent {
   position: relative;
-  z-index: 1;
+  z-index: 3;
+  margin-bottom: 2rem;
 }
 
 .heroContent h1 {
@@ -44,7 +74,7 @@
   gap: 4rem;
   margin-top: 4rem;
   position: relative;
-  z-index: 1;
+  z-index: 3;
 }
 
 .statItem {
@@ -210,7 +240,6 @@
 .ctaButton:hover {
   background: #553c9a;
 }
-
 @media (max-width: 768px) {
   .heroContent h1 {
     font-size: 2.5rem;

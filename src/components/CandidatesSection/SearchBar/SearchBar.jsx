@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FaSearch, FaUsers, FaCode, FaGraduationCap } from 'react-icons/fa';
 import styles from './SearchBar.module.css';
-import video from '../../../assets/video2.mp4'
+import video from '../../../assets/typing-sun.mp4'
 
 const SearchBar = () => {
   const [searchQuery, setSearchQuery] = useState('');
@@ -66,7 +66,7 @@ const SearchBar = () => {
       </div>
 
       <div className={styles.searchContent}>
-        <h1 className={styles.mainTitle}>Find Your Next Tech Talent</h1>
+        <h1 className={styles.mainTitle}>FIND YOUR NEXT TECH TALENT</h1>
         <h2 className={styles.subTitle}>Access a pool of pre-screened tech professionals</h2>
         
         <div className={styles.searchContainer}>

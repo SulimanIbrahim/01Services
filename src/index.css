@@ -16,4 +16,66 @@ body {
 
 .App {
   min-height: 100vh;
+}
+
+/* Import fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=League+Spartan:wght@300;400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* Set up root variables for typography */
+:root {
+  --font-primary: 'League Spartan', sans-serif;
+  --font-secondary: 'Montserrat', sans-serif;
+}
+
+/* Base styles */
+body {
+  font-family: var(--font-secondary);
+  line-height: 1.6;
+}
+
+/* Typography hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+}
+
+p, span, a, button, input, textarea, select {
+  font-family: var(--font-secondary);
+}
+
+/* Specific component styles */
+.heroContent h1 {
+  font-family: var(--font-primary);
+  font-weight: 800;
+}
+
+.subtitle {
+  font-family: var(--font-secondary);
+  font-weight: 300;
+}
+
+.projectCard h3 {
+  font-family: var(--font-primary);
+  font-weight: 700;
+}
+
+.projectCard p {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+}
+
+.navbar {
+  font-family: var(--font-primary);
+  font-weight: 500;
+}
+
+.submissionForm input,
+.submissionForm textarea,
+.submissionForm select {
+  font-family: var(--font-secondary);
+}
+
+.submitButton {
+  font-family: var(--font-primary);
+  font-weight: 600;
 } 

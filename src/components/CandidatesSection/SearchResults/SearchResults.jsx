@@ -20,8 +20,8 @@ const realCandidates = [
     id: 1,
     name: 'Bachir Ammar',
     role: 'Software Engineer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=bachir",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=bachir2",
+    photo: "https://images.unsplash.com/photo-1607990281513-2c110a25bd8c?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -38,8 +38,8 @@ const realCandidates = [
     id: 2,
     name: 'Sumaiya Fathima',
     role: 'Software Developer | Instrumentation Engineer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=sumaiya",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=sumaiya2",
+    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sumaiya&backgroundColor=39484f&mouth=smile&gender=female&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -56,8 +56,8 @@ const realCandidates = [
     id: 3,
     name: 'Obada Outabachi',
     role: 'Full Stack Developer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=obada",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=obada2",
+    photo: "https://images.unsplash.com/photo-1562788869-4ed32648eb72?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -74,8 +74,8 @@ const realCandidates = [
     id: 4,
     name: 'Abdulloh Rashidov',
     role: 'Frontend Developer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdulloh",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdulloh2",
+    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -92,8 +92,8 @@ const realCandidates = [
     id: 5,
     name: 'Abdullah Ghazi',
     role: 'Software Engineer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdullah",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=abdullah2",
+    photo: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -110,8 +110,8 @@ const realCandidates = [
     id: 6,
     name: 'Amina Alnaqbi',
     role: 'Software Developer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=amina",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=amina2",
+    photo: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sumaiya&backgroundColor=39484f&mouth=smile&gender=female&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -128,8 +128,8 @@ const realCandidates = [
     id: 7,
     name: 'Syimyk Zhakypov',
     role: 'Full Stack Developer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=syimyk",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=syimyk2",
+    photo: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -146,8 +146,8 @@ const realCandidates = [
     id: 8,
     name: 'Mariam Kovoor',
     role: 'Software Engineer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=mariam",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=mariam2",
+    photo: "https://images.unsplash.com/photo-1598550880863-4e8aa3d0edb4?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Sumaiya&backgroundColor=39484f&mouth=smile&gender=female&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -164,8 +164,8 @@ const realCandidates = [
     id: 9,
     name: 'Alexandra Ball',
     role: 'Frontend Developer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=alexandra",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=alexandra2",
+    photo: "https://images.unsplash.com/photo-1580894732930-0baebb5d1414?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -182,8 +182,8 @@ const realCandidates = [
     id: 10,
     name: 'Mustafa Radwan',
     role: 'Full Stack Developer',
-    photo: "https://api.dicebear.com/7.x/avataaars/svg?seed=mustafa",
-    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=mustafa2",
+    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=400",
+    photoBack: "https://api.dicebear.com/7.x/avataaars/svg?seed=Abdulloh&backgroundColor=39484f&mouth=smile&style=circle",
     experience: [
       {
         company: 'Previous Companies',
@@ -244,19 +244,51 @@ const SearchResults = () => {
     setFilters(newFilters);
     let filtered = [...realCandidates];
 
+    // Search query filter
+    if (newFilters.searchQuery) {
+      const query = newFilters.searchQuery.toLowerCase();
+      filtered = filtered.filter(candidate =>
+        candidate.name.toLowerCase().includes(query) ||
+        candidate.role.toLowerCase().includes(query) ||
+        candidate.skills.some(skill => skill.toLowerCase().includes(query))
+      );
+    }
+
+    // Role filter
     if (newFilters.role !== 'All') {
       filtered = filtered.filter(candidate => 
         candidate.role.includes(newFilters.role)
       );
     }
 
-    if (newFilters.location !== 'All') {
-      filtered = filtered.filter(candidate => 
-        candidate.location === newFilters.location
+    // Experience filter
+    if (newFilters.experience !== 'All') {
+      filtered = filtered.filter(candidate => {
+        const years = parseInt(candidate.experience[0].years);
+        switch(newFilters.experience) {
+          case '0-2 years':
+            return years <= 2;
+          case '2-3 years':
+            return years > 2 && years <= 3;
+          case '3-4 years':
+            return years > 3 && years <= 4;
+          case '4+ years':
+            return years > 4;
+          default:
+            return true;
+        }
+      });
+    }
+
+    // Skills filter
+    if (newFilters.skills.length > 0) {
+      filtered = filtered.filter(candidate =>
+        newFilters.skills.every(skill =>
+          candidate.skills.includes(skill)
+        )
       );
     }
 
-    // Add more filter logic as needed
     setFilteredCandidates(filtered);
   };
 

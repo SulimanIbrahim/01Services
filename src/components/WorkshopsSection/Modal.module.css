@@ -97,4 +97,19 @@
 
 .enrollButton:hover {
   background: #553c9a;
+}
+
+.modalTitle {
+  font-family: var(--font-primary);
+  font-weight: 700;
+}
+
+.modalContent p {
+  font-family: var(--font-secondary);
+  font-weight: 400;
+}
+
+.formLabel {
+  font-family: var(--font-secondary);
+  font-weight: 500;
 } 

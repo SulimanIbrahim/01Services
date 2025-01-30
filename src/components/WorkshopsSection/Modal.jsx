@@ -44,16 +44,31 @@ const Modal = ({ workshop, onClose }) => {
 
           <section className={styles.section}>
             <h3>Program Contents</h3>
-            {workshop.fullDetails.sessions.map((session, index) => (
-              <div key={index} className={styles.session}>
-                <h4>{session.title}</h4>
-                <ul>
-                  {session.topics.map((topic, topicIndex) => (
-                    <li key={topicIndex}>{topic}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            {workshop.fullDetails.sessions ? (
+              // For first workshop format
+              workshop.fullDetails.sessions.map((session, index) => (
+                <div key={index} className={styles.session}>
+                  <h4>{session.title}</h4>
+                  <ul>
+                    {session.topics.map((topic, topicIndex) => (
+                      <li key={topicIndex}>{topic}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            ) : (
+              // For second workshop format
+              workshop.fullDetails.programContents.map((content, index) => (
+                <div key={index} className={styles.session}>
+                  <h4>{content.title}</h4>
+                  <ul>
+                    {content.topics.map((topic, topicIndex) => (
+                      <li key={topicIndex}>{topic}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            )}
           </section>
 
           <section className={styles.section}>

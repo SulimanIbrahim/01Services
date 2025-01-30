@@ -182,7 +182,7 @@ const InnovationHub = () => {
               <input 
                 type="text" 
                 name="user_name"
-                placeholder="Your Name"
+                placeholder="Company Name"
                 required 
               />
             </div>
@@ -190,7 +190,7 @@ const InnovationHub = () => {
               <input 
                 type="email" 
                 name="user_email"
-                placeholder="Your Email"
+                placeholder="Email"
                 required 
               />
             </div>

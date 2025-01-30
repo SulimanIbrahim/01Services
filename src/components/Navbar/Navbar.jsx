@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { FaUsers, FaLaptopCode, FaLightbulb, FaInfoCircle, FaEnvelope, FaUserCircle } from 'react-icons/fa';
 import styles from './Navbar.module.css';
+import logo from '../../assets/3.png'; // Import the logo image
 
 const Navbar = () => {
   const location = useLocation();
@@ -20,9 +21,8 @@ const Navbar = () => {
   return (
     <nav className={`${styles.navbar} ${isScrolled ? styles.scrolled : ''}`}>
       <div className={styles.navContent}>
-        <Link to="/" className={styles.logo}>
-          <span className={styles.logoText}>01</span>
-          Services
+        <Link to="/" className={styles.logoContainer}>
+          <img src={logo} alt="01 Services Logo" className={styles.logo} />
         </Link>
 
         <div className={styles.navLinks}>

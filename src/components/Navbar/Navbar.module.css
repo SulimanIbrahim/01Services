@@ -45,19 +45,23 @@
   align-items: center;
 }
 
-.logo {
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: #242d31;
-  text-decoration: none;
+.logoContainer {
   display: flex;
   align-items: center;
-  position: relative;
-  transition: transform 0.3s ease;
+  text-decoration: none;
 }
 
-.logo:hover {
-  transform: translateY(-2px);
+.logo {
+  height: 200px; /* Adjust this value to match your desired logo size */
+  width: auto;
+  object-fit: contain;
+}
+
+/* Responsive adjustment */
+@media (max-width: 768px) {
+  .logo {
+    height: 32px; /* Slightly smaller on mobile */
+  }
 }
 
 .logoText {
@@ -94,6 +98,7 @@
 .navLink {
   color: #4e636d;
   text-decoration: none;
+  font-family: var(--font-primary);
   font-weight: 500;
   padding: 0.5rem 1rem;
   border-radius: 8px;
@@ -174,3 +179,8 @@
 }
 
 /* Add scroll awareness to the navbar */
+
+.navButton {
+  font-family: var(--font-primary);
+  font-weight: 600;
+}
