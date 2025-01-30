@@ -1,0 +1,32 @@
+{
+  "files": {
+    "main.css": "/01services/static/css/main.5a620ecc.css",
+    "main.js": "/01services/static/js/main.48300a6f.js",
+    "static/media/42.mp4": "/01services/static/media/42.dbdb183440e64374cb07.mp4",
+    "static/media/EcoTrip.mp4": "/01services/static/media/EcoTrip.63ba19cd5bdd136a5b22.mp4",
+    "static/media/EyalnaVid.mp4": "/01services/static/media/EyalnaVid.59a4baedace0d02b4918.mp4",
+    "static/media/Tahlili.mp4": "/01services/static/media/Tahlili.b453296000a27aa43b44.mp4",
+    "static/media/workshop.mp4": "/01services/static/media/workshop.b5ef1c56f50b3ac7f738.mp4",
+    "static/media/typing-sun.mp4": "/01services/static/media/typing-sun.06cccf75c9f92e9a1b9f.mp4",
+    "static/media/Mustafa Radwan_CV.pdf": "/01services/static/media/Mustafa Radwan_CV.63626b6b6d4592247d9c.pdf",
+    "static/media/Mariam Kovoor_CV.pdf": "/01services/static/media/Mariam Kovoor_CV.ed16b3ad850326815462.pdf",
+    "static/media/idea-1-innovators-1.png": "/01services/static/media/idea-1-innovators-1.6856ef0d55af00fd4552.png",
+    "static/media/Amina_Alnaqbi_CV.pdf": "/01services/static/media/Amina_Alnaqbi_CV.310eb78fb70eadd50873.pdf",
+    "static/media/Obada_Outabachi_CV.pdf": "/01services/static/media/Obada_Outabachi_CV.b99ab8920148e59e2c39.pdf",
+    "static/media/Sumaiya Fathima_CV.pdf": "/01services/static/media/Sumaiya Fathima_CV.85e64ff3dab33b534f91.pdf",
+    "static/media/Alexandra_Ball_CV.pdf": "/01services/static/media/Alexandra_Ball_CV.5d6ab9b5ff9e9202aa28.pdf",
+    "static/media/idea-2-innovators.png": "/01services/static/media/idea-2-innovators.2fefef05a97855e4abaa.png",
+    "static/media/Bachir_Ammar_CV.pdf": "/01services/static/media/Bachir_Ammar_CV.3eb39d738748444012c8.pdf",
+    "static/media/Syimyk Zhakypov_CV.pdf": "/01services/static/media/Syimyk Zhakypov_CV.f4ca4bf84a6a2687c173.pdf",
+    "static/media/Abdullah Ghazi_CV.pdf": "/01services/static/media/Abdullah Ghazi_CV.cdf75e1a9f87af963d2b.pdf",
+    "static/media/3.png": "/01services/static/media/3.388f3f0cbfe300324921.png",
+    "static/media/Abdulloh Rashidov_CV.pdf": "/01services/static/media/Abdulloh Rashidov_CV.48f5de4b68ae3e4afdd3.pdf",
+    "index.html": "/01services/index.html",
+    "main.5a620ecc.css.map": "/01services/static/css/main.5a620ecc.css.map",
+    "main.48300a6f.js.map": "/01services/static/js/main.48300a6f.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.5a620ecc.css",
+    "static/js/main.48300a6f.js"
+  ]
+}
