@@ -1,0 +1,89 @@
+version: '3.8'
+
+services:
+  # backend:
+  #   build: ./Backend
+  #   image: backend
+  #   container_name: backend
+  #   expose:
+  #     - "8000"
+  #   volumes:
+  #     - backend:/app
+  #   env_file:
+  #     - .env
+  #   networks:
+  #     - services
+  #   depends_on:
+  #     mongodb:
+  #       condition: service_healthy
+  #   healthcheck:
+  #     test: ["CMD", "curl", "-f", "http://localhost:8000"]
+  #     interval: 30s
+  #     timeout: 30s
+  #     retries: 15
+  #   restart: unless-stopped
+
+  nginx:
+    build: ./nginx
+    image: nginx
+    container_name: nginx
+    ports:
+      - "443:443"
+    volumes:
+      - ssl:/etc/nginx/ssl
+    depends_on:
+      # - backend
+      - frontend
+    networks:
+      - services
+    restart: unless-stopped
+
+  frontend:
+    build: ./Frontend
+    image: frontend
+    container_name: frontend
+    expose:
+      - "3000"
+    volumes:
+      - frontend:/app
+    networks:
+      - services
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000"]
+      interval: 30s
+      timeout: 30s
+      retries: 15
+    restart: unless-stopped
+
+    # mongodb:
+    #   image: mongo
+    #   container_name: mongodb
+    #   expose:
+    #     - "27017"
+    #   volumes:
+    #     - mongo:/data/db
+    #   networks:
+    #     - services
+    #   healthcheck:
+    #     test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
+    #     interval: 30s
+    #     timeout: 30s
+    #     retries: 15
+    #   restart: unless-stopped
+
+volumes:
+  mongo:
+    name: mongo
+  ssl: 
+    name: ssl
+  frontend:
+    name: frontend
+  backend:
+    name: backend
+
+
+
+networks:
+  services:
+    name: services
+    driver: bridge
