@@ -1,2 +1,7 @@
 *.pdf
 *.mp4
+node_modules
+*.log
+*.DS_Store
+*.env
+*.pem
