@@ -40,6 +40,6 @@ attach-database:
 attach-nginx:
 	docker exec -it nginx /bin/sh
 
-re: clean all-log
+re: fclean all-log
 
 .PHONY: all down clean fclean logs re all-log attach-backend attach-frontend attach-database attach-nginx up build

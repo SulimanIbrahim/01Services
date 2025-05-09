@@ -1,27 +1,27 @@
 version: '3.8'
 
 services:
-  # backend:
-  #   build: ./Backend
-  #   image: backend
-  #   container_name: backend
-  #   expose:
-  #     - "8000"
-  #   volumes:
-  #     - backend:/app
-  #   env_file:
-  #     - .env
-  #   networks:
-  #     - services
-  #   depends_on:
-  #     mongodb:
-  #       condition: service_healthy
-  #   healthcheck:
-  #     test: ["CMD", "curl", "-f", "http://localhost:8000"]
-  #     interval: 30s
-  #     timeout: 30s
-  #     retries: 15
-  #   restart: unless-stopped
+  backend:
+    build: ./Backend
+    image: backend
+    container_name: backend
+    expose:
+      - "8000"
+    volumes:
+      - ./Backend:/app
+    env_file:
+      - .env
+    networks:
+      - services
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000"]
+      interval: 30s
+      timeout: 30s
+      retries: 15
+    restart: unless-stopped
 
   nginx:
     build: ./nginx
@@ -32,7 +32,7 @@ services:
     volumes:
       - ssl:/etc/nginx/ssl
     depends_on:
-      # - backend
+      - backend
       - frontend
     networks:
       - services
@@ -42,6 +42,8 @@ services:
     build: ./Frontend
     image: frontend
     container_name: frontend
+    env_file:
+      - .env
     expose:
       - "3000"
     volumes:
@@ -55,21 +57,38 @@ services:
       retries: 15
     restart: unless-stopped
 
-    # mongodb:
-    #   image: mongo
-    #   container_name: mongodb
-    #   expose:
-    #     - "27017"
-    #   volumes:
-    #     - mongo:/data/db
-    #   networks:
-    #     - services
-    #   healthcheck:
-    #     test: ["CMD", "mongo", "--eval", "db.adminCommand('ping')"]
-    #     interval: 30s
-    #     timeout: 30s
-    #     retries: 15
-    #   restart: unless-stopped
+  mongodb:
+    build: ./MongoDB
+    image: mongo
+    container_name: mongodb
+    expose:
+      - "27017"
+    volumes:
+      - mongo:/data/db
+    networks:
+      - services
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')", "localhost:27017/test", "--quiet"]
+      interval: 30s
+      timeout: 30s
+      retries: 15
+    restart: unless-stopped
+
+  mongo-express:
+    image: mongo-express
+    container_name: mongo-express
+    ports:
+      - "8081:8081"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - services
+    env_file:
+      - .env
+    restart: unless-stopped
 
 volumes:
   mongo:
