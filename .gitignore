@@ -1,2 +1,9 @@
+*.pdf
+*.mp4
 node_modules
-.
+*.log
+*.DS_Store
+.env
+*.pem
+__pycache__
+.env
