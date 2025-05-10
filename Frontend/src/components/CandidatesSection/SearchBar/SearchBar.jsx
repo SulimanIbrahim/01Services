@@ -1,35 +1,14 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaSearch, FaUsers, FaCode, FaGraduationCap } from 'react-icons/fa';
+import { FaUsers, FaCode, FaGraduationCap, FaArrowRight } from 'react-icons/fa';
 import styles from './SearchBar.module.css';
 import video from '../../../assets/typing-sun.mp4'
 
-const SearchBar = () => {
-  const [searchQuery, setSearchQuery] = useState('');
+// Rename component to LandingPage since it's not a search bar anymore
+const LandingPage = () => {
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (searchQuery.trim()) {
-      navigate('/candidates/search', {
-        state: {
-          query: searchQuery.trim(),
-          type: 'search'
-        }
-      });
-    }
-  };
-
-  const handleRoleClick = (role) => {
-    navigate('/candidates/search', {
-      state: {
-        query: role,
-        type: 'search'
-      }
-    });
-  };
-
-  const handleBrowseAll = () => {
+  const handleGetStarted = () => {
     navigate('/candidates/search', {
       state: {
         type: 'all'
@@ -67,66 +46,44 @@ const SearchBar = () => {
 
       <div className={styles.searchContent}>
         <h1 className={styles.mainTitle}>FIND YOUR NEXT TECH TALENT</h1>
-        <h2 className={styles.subTitle}>Access a pool of pre-screened tech professionals</h2>
+        <h2 className={styles.subTitle}>Access a pool of pre-screened tech professionals ready to join your team</h2>
         
-        <div className={styles.searchContainer}>
-          <form onSubmit={handleSubmit} className={styles.searchForm}>
-            <div className={styles.inputGroup}>
-              <input
-                type="text"
-                placeholder="Search by role or skills (e.g., 'Frontend Developer', 'React')"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                autoComplete="off"
-              />
-            </div>
-            <button type="submit" className={styles.searchButton}>
-              <FaSearch className={styles.searchIcon} />
-              <span>Search Candidates</span>
-            </button>
-          </form>
+        <div className={styles.startButtonContainer}>
+          <button onClick={handleGetStarted} className={styles.startButton}>
+            <span>Start Exploring Talent</span>
+            <FaArrowRight className={styles.arrowIcon} />
+          </button>
+          <p className={styles.startDescription}>
+            Browse our curated database of qualified tech candidates
+          </p>
         </div>
 
-        <div className={styles.categories}>
-          <span className={styles.categoryLabel}>Popular Roles:</span>
-          <div className={styles.categoryTags}>
-            <button 
-              onClick={() => handleRoleClick('Full Stack Developer')} 
-              className={styles.categoryTag}
-            >
-              Full Stack Developer
-            </button>
-            <button 
-              onClick={() => handleRoleClick('DevOps Engineer')} 
-              className={styles.categoryTag}
-            >
-              DevOps Engineer
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Data Scientist')} 
-              className={styles.categoryTag}
-            >
-              Data Scientist
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Cloud Architect')} 
-              className={styles.categoryTag}
-            >
-              Cloud Architect
-            </button>
+        <div className={styles.featureList}>
+          <div className={styles.feature}>
+            <div className={styles.featureIcon}>🚀</div>
+            <div className={styles.featureText}>
+              <h3>Extensive Role Selection</h3>
+              <p>From Full Stack to Machine Learning Engineers</p>
+            </div>
+          </div>
+          <div className={styles.feature}>
+            <div className={styles.featureIcon}>🔍</div>
+            <div className={styles.featureText}>
+              <h3>Advanced Filtering</h3>
+              <p>Filter by experience, skills, and education</p>
+            </div>
+          </div>
+          <div className={styles.feature}>
+            <div className={styles.featureIcon}>📄</div>
+            <div className={styles.featureText}>
+              <h3>Quick CV Download</h3>
+              <p>Instantly access candidate resumes</p>
+            </div>
           </div>
         </div>
-
-        <button onClick={handleBrowseAll} className={styles.browseAllButton}>
-          Browse All Candidates
-        </button>
-
-        {/* <div className={styles.searchStats}>
-          Access our database of 1,000+ verified tech professionals
-        </div> */}
       </div>
     </div>
   );
 };
 
-export default SearchBar;
+export default LandingPage;
