@@ -49,6 +49,8 @@ services:
     volumes:
       - ./Frontend:/frontend
       - /frontend/node_modules
+      - ./Frontend:/app
+      - frontend/node_modules
     networks:
       - services
     healthcheck:
@@ -80,6 +82,8 @@ services:
   mongo-express:
     image: mongo-express
     container_name: mongo-express
+    expose:
+      - "8081"
     ports:
       - "8081:8081"
     depends_on:

@@ -3,3 +3,4 @@ uvicorn
 python-dotenv
 pymongo
 pymongo[asyncio]
+beanie>=1.25.0
