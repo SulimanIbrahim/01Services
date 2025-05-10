@@ -47,7 +47,8 @@ services:
     expose:
       - "3000"
     volumes:
-      - frontend:/app
+      - ./Frontend:/frontend
+      - /frontend/node_modules
     networks:
       - services
     healthcheck:

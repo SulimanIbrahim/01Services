@@ -1,8 +1,11 @@
 FROM node:18-alpine
 
-WORKDIR /app
+WORKDIR /frontend
 
-COPY . /app
+# COPY . /app
+COPY package.json ./
+
+COPY package-lock.json ./
 
 RUN npm install
 
