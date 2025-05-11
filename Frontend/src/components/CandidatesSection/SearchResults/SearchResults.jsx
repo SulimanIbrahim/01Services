@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import FilterBar from './FilterBar';
 import styles from './SearchResults.module.css';
-import { FaUserCircle, FaSearch, FaDownload, FaFilter } from 'react-icons/fa';
+import { FaUserCircle, FaSearch, FaDownload, FaFilter , FaEye} from 'react-icons/fa';
 import useCandidateStore from '../store/useCandidateStore';
 
 const SearchResults = () => {
@@ -12,8 +12,10 @@ const SearchResults = () => {
   const [filteredCandidates, setFilteredCandidates] = useState([]);
   const [filters, setFilters] = useState({
     role: 'All',
-    location: 'All',
-    experience: 'All'
+    experience: 'All',
+    education: 'All',
+    nationality: 'All',
+    searchQuery: ''
   });
 
   // Get candidates data and methods from store
@@ -27,8 +29,59 @@ const SearchResults = () => {
 
   // State for the search input
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeRole, setActiveRole] = useState('All');
+  const [activeRole, setActiveRole] = useState('All'); 
   
+  // Define available roles
+  const roles = [
+    'Full Stack Developer',
+    'Frontend Developer',
+    'Backend Developer',
+    'DevOps Engineer',
+    'Machine Learning Engineer',
+    'Data Scientist',
+    'Blockchain Developer',
+    'Software Developer',
+    'Software Engineer',
+    'AI Engineer',
+    'Cybersecurity Engineer',
+    'Cloud Engineer',
+    'Quantum Engineer',
+    'IoT Engineer',
+    'Robotics Engineer',
+    'IT Engineer',
+    'IT Consultant'
+  ];
+
+  // Define experience options
+  const experienceOptions = [
+    'All',
+    '0-2 years',
+    '3-5 years',
+    '5-7 years',
+    '7+ years'
+  ];
+
+  // Define education options
+  const educationOptions = [
+    'All',
+    'Bachelor',
+    'Master',
+    'PhD',
+    'Self-taught'
+  ];
+
+  // Define nationality options
+  const nationalityOptions = [
+    'All',
+    'UAE',
+    'UK',
+    'USA',
+    'Canada',
+    'Germany',
+    'India',
+    'Other'
+  ];
+
   const fetchedRef = useRef(false); // Track if we've already fetched for this query
 
   // We'll handle all fetching in a single useEffect to avoid race conditions
@@ -89,12 +142,13 @@ const SearchResults = () => {
   // Update local filtered candidates when store candidates change
   useEffect(() => {
     if (candidates.length > 0) {
-      setFilteredCandidates(candidates);
+      // Apply current filters to the loaded candidates
+      handleFilterChange(filters);
     } else {
       // Empty state if no data from API
       setFilteredCandidates([]);
     }
-  }, [candidates]);
+  }, [candidates]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleBack = () => {
     navigate('/');
@@ -115,13 +169,47 @@ const SearchResults = () => {
   // Handle role button clicks
   const handleRoleClick = (role) => {
     setActiveRole(role);
-    if (role === 'All') {
-      fetchCandidates(); // Fetch all candidates
-    } else {
-      fetchCandidates(role); // Fetch by specialization
-    }
+    navigate(location.pathname, { state: null }); // Clear location state to prevent auto-search
+    fetchedRef.current = false; // Reset fetch state to allow new fetch
+    
+    // Update filters and apply filtering
+    const newFilters = { ...filters, role };
+    setFilters(newFilters);
+    handleFilterChange(newFilters);
   };
-  
+
+  // State for active filters
+  const [activeExperience, setActiveExperience] = useState('All');
+  const [activeEducation, setActiveEducation] = useState('All');
+  const [activeNationality, setActiveNationality] = useState('All');
+
+  // Handle experience filter click
+  const handleExperienceClick = (experience) => {
+    setActiveExperience(experience);
+    // Create new filters object and apply filters
+    const newFilters = { ...filters, experience };
+    setFilters(newFilters);
+    handleFilterChange(newFilters);
+  };
+
+  // Handle education filter click
+  const handleEducationClick = (education) => {
+    setActiveEducation(education);
+    // Create new filters object and apply filters
+    const newFilters = { ...filters, education };
+    setFilters(newFilters);
+    handleFilterChange(newFilters);
+  };
+
+  // Handle nationality filter click
+  const handleNationalityClick = (nationality) => {
+    setActiveNationality(nationality);
+    // Create new filters object and apply filters
+    const newFilters = { ...filters, nationality };
+    setFilters(newFilters);
+    handleFilterChange(newFilters);
+  };
+
   // Handle CV download
   const handleDownloadCV = (e) => {
     e.stopPropagation();
@@ -130,48 +218,78 @@ const SearchResults = () => {
   };
 
   const handleFilterChange = (newFilters) => {
-    setFilters(newFilters);
+    // For debugging
+    console.log('Applying filters:', newFilters);
+    console.log('Total candidates before filtering:', candidates.length);
     
     // Start with all candidates from API
     let filtered = [...candidates];
+    console.log('Starting filtering with', filtered.length, 'candidates');
 
-    // Search query filter
-    if (newFilters.searchQuery) {
-      const query = newFilters.searchQuery.toLowerCase();
-      filtered = filtered.filter(candidate =>
-        candidate.name.toLowerCase().includes(query) ||
-        candidate.specialization.toLowerCase().includes(query)
-      );
+    try {
+      // Search query filter
+      if (newFilters.searchQuery) {
+        const query = newFilters.searchQuery.toLowerCase();
+        filtered = filtered.filter(candidate =>
+          candidate.name.toLowerCase().includes(query) ||
+          candidate.specialization.toLowerCase().includes(query)
+        );
+      }
+
+      // Role filter
+      if (newFilters.role && newFilters.role !== 'All') {
+        filtered = filtered.filter(candidate => 
+          candidate.specialization && candidate.specialization.includes(newFilters.role)
+        );
+        console.log('After role filter:', filtered.length);
+      }
+
+      // Experience filter
+      if (newFilters.experience && newFilters.experience !== 'All') {
+        filtered = filtered.filter(candidate => {
+          if (!candidate.years_of_experience) return false;
+          let years = Number.parseInt(candidate.years_of_experience);
+          
+          switch(newFilters.experience) {
+            case '0-2 years':
+              return years <= 2;
+            case '3-5 years':
+              return years > 2 && years <= 5;
+            case '5-7 years':
+              return years > 5 && years <= 7;
+            case '7+ years':
+              return years > 7;
+            default:
+              return true;
+          }
+        });
+        console.log('After experience filter:', filtered.length);
+      }
+
+      // Education filter
+      if (newFilters.education && newFilters.education !== 'All') {
+        filtered = filtered.filter(candidate => 
+          candidate.education && candidate.education.includes(newFilters.education)
+        );
+        console.log('After education filter:', filtered.length);
+      }
+
+      // Nationality filter
+      if (newFilters.nationality && newFilters.nationality !== 'All') {
+        filtered = filtered.filter(candidate => 
+          candidate.nationality && candidate.nationality.includes(newFilters.nationality)
+        );
+        console.log('After nationality filter:', filtered.length);
+      }
+    } catch (err) {
+      console.error('Error during filtering:', err);
+      // If there's an error, don't filter at all
+      filtered = [...candidates];
     }
-
-    // Role filter
-    if (newFilters.role !== 'All') {
-      filtered = filtered.filter(candidate => 
-        candidate.specialization.includes(newFilters.role)
-      );
-    }
-
-    // Experience filter
-    if (newFilters.experience !== 'All') {
-      filtered = filtered.filter(candidate => {
-        let years = Number.parseInt(candidate.years_of_experience);
-        
-        switch(newFilters.experience) {
-          case '0-2 years':
-            return years <= 2;
-          case '2-3 years':
-            return years > 2 && years <= 3;
-          case '3-4 years':
-            return years > 3 && years <= 4;
-          case '4+ years':
-            return years > 4;
-          default:
-            return true;
-        }
-      });
-    }
-
+    
+    console.log('Final filtered candidates:', filtered.length);
     setFilteredCandidates(filtered);
+    setFilters(newFilters);
   };
 
   return (
@@ -184,185 +302,247 @@ const SearchResults = () => {
       
       {/* Search and Filter Section */}
       <div className={styles.searchAndFilterSection}>
-        <div className={styles.searchContainer}>
-          <form onSubmit={handleSearch} className={styles.searchForm}>
-            <div className={styles.inputGroup}>
-              <input
-                type="text"
-                placeholder="Search by name, skills, or keywords"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className={styles.searchInput}
-              />
-            </div>
-            <button type="submit" className={styles.searchButton}>
-              <FaSearch className={styles.searchIcon} />
-              <span>Search</span>
-            </button>
-          </form>
+        <div className={styles.searchFilterContainer}>
+          <div className={styles.searchContainer}>
+            <form className={styles.searchForm} onSubmit={handleSearch}>
+              <div className={styles.inputGroup}>
+                <FaSearch className={styles.searchIconInField} />
+                <input
+                  type="text"
+                  className={styles.searchInput}
+                  placeholder="Search by name, skills, or keywords..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                />
+              </div>
+              <button type="submit" className={styles.searchButton}>
+                <FaSearch className={styles.searchIcon} />
+                Search
+              </button>
+            </form>
+          </div>
         </div>
         
-        <div className={styles.filterSection}>
-          <div className={styles.filterHeader}>
-            <FaFilter className={styles.filterIcon} />
-            <h3>Filter by Role:</h3>
-          </div>
-          
+        <div className={styles.searchResultsContainer}>
+          {/* Role filters */}
           <div className={styles.roleFilters}>
-            <button 
-              onClick={() => handleRoleClick('All')} 
+            <button
               className={`${styles.roleBtn} ${activeRole === 'All' ? styles.activeRole : ''}`}
+              onClick={() => handleRoleClick('All')}
             >
               All Roles
             </button>
-            <button 
-              onClick={() => handleRoleClick('Full Stack Developer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Full Stack Developer' ? styles.activeRole : ''}`}
-            >
-              Full Stack
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Frontend Developer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Frontend Developer' ? styles.activeRole : ''}`}
-            >
-              Frontend
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Backend Developer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Backend Developer' ? styles.activeRole : ''}`}
-            >
-              Backend
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Software Developer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Software Developer' ? styles.activeRole : ''}`}
-            >
-              Software Dev
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Software Engineer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Software Engineer' ? styles.activeRole : ''}`}
-            >
-              Software Eng
-            </button>
-            <button 
-              onClick={() => handleRoleClick('DevOps Engineer')} 
-              className={`${styles.roleBtn} ${activeRole === 'DevOps Engineer' ? styles.activeRole : ''}`}
-            >
-              DevOps
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Data Scientist')} 
-              className={`${styles.roleBtn} ${activeRole === 'Data Scientist' ? styles.activeRole : ''}`}
-            >
-              Data Scientist
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Blockchain Developer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Blockchain Developer' ? styles.activeRole : ''}`}
-            >
-              Blockchain
-            </button>
-            <button 
-              onClick={() => handleRoleClick('Machine Learning Engineer')} 
-              className={`${styles.roleBtn} ${activeRole === 'Machine Learning Engineer' ? styles.activeRole : ''}`}
-            >
-              ML Engineer
-            </button>
-          </div>
-          
-          <FilterBar onFilterChange={handleFilterChange} />
-        </div>
-      </div>
-      
-      <div className={styles.resultsContainer}>
-        <div className={styles.listSection}>
-          <div className={styles.resultsHeader}>
-            <h2 className={styles.resultsTitle}>
-              {activeRole === 'All' 
-                ? 'All Candidates' 
-                : `${activeRole} Candidates`}
-            </h2>
-            <div className={styles.resultsCount}>
-              {filteredCandidates.length} candidates found
-            </div>
-          </div>
-          
-          {isLoading ? (
-            <p className={styles.loading}>Loading candidates...</p>
-          ) : error ? (
-            <div className={styles.error}>
-              <p>Error loading candidates: {error}</p>
-              <p>Please try again later.</p>
-            </div>
-          ) : filteredCandidates.length === 0 ? (
-            <p className={styles.noResults}>No candidates found</p>
-          ) : (
-            filteredCandidates.map((candidate) => (
-              <div 
-                key={candidate._id || candidate.id}
-                className={`${styles.candidateCard} ${
-                  selectedCandidate?._id === candidate._id ? styles.selected : ''
-                }`}
-                onClick={() => handleCandidateSelect(candidate)}
+            {roles.map((role) => (
+              <button
+                key={role}
+                className={`${styles.roleBtn} ${activeRole === role ? styles.activeRole : ''}`}
+                onClick={() => handleRoleClick(role)}
               >
-                <div className={styles.cardContent}>
-                  <div className={styles.candidateAvatar}>
-                    <FaUserCircle className={styles.avatarIcon} />
+                {role === 'Full Stack Developer' ? 'Full Stack' :
+                 role === 'Frontend Developer' ? 'Frontend' :
+                 role === 'Backend Developer' ? 'Backend' :
+                 role === 'Software Developer' ? 'Software Dev' :
+                 role === 'Software Engineer' ? 'Software Eng' :
+                 role === 'DevOps Engineer' ? 'DevOps' :
+                 role === 'Blockchain Developer' ? 'Blockchain' :
+                 role === 'Machine Learning Engineer' ? 'ML Engineer' :
+                 role}
+              </button>
+            ))}
+          </div>
+          
+          {/* Dropdown Filters */}
+          <div className={styles.horizontalFilters}>
+            {/* Experience filter dropdown */}
+            <div className={styles.filterDropdown}>
+              <label htmlFor="experience-select" className={styles.filterLabel}>Experience:</label>
+              <select 
+                id="experience-select"
+                className={styles.selectFilter}
+                value={activeExperience}
+                onChange={(e) => handleExperienceClick(e.target.value)}
+              >
+                {experienceOptions.map((exp) => (
+                  <option key={exp} value={exp}>{exp}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Education filter dropdown */}
+            <div className={styles.filterDropdown}>
+              <label htmlFor="education-select" className={styles.filterLabel}>Education:</label>
+              <select
+                id="education-select"
+                className={styles.selectFilter}
+                value={activeEducation}
+                onChange={(e) => handleEducationClick(e.target.value)}
+              >
+                {educationOptions.map((edu) => (
+                  <option key={edu} value={edu}>{edu}</option>
+                ))}
+              </select>
+            </div>
+
+            {/* Nationality filter dropdown */}
+            <div className={styles.filterDropdown}>
+              <label htmlFor="nationality-select" className={styles.filterLabel}>Nationality:</label>
+              <select
+                id="nationality-select"
+                className={styles.selectFilter}
+                value={activeNationality}
+                onChange={(e) => handleNationalityClick(e.target.value)}
+              >
+                {nationalityOptions.map((nat) => (
+                  <option key={nat} value={nat}>{nat}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.resultsContainer}>
+          <div className={styles.listSection}>
+            <div className={styles.resultsHeader}>
+              <h2 className={styles.resultsTitle}>
+                {activeRole === 'All' 
+                  ? 'All Candidates' 
+                  : `${activeRole} Candidates`}
+              </h2>
+              <div className={styles.resultsCount}>
+                {filteredCandidates.length} candidates found
+              </div>
+            </div>
+            
+            {isLoading ? (
+              <p className={styles.loading}>Loading candidates...</p>
+            ) : error ? (
+              <div className={styles.error}>
+                <p>Error loading candidates: {error}</p>
+                <p>Please try again later.</p>
+              </div>
+            ) : filteredCandidates.length === 0 ? (
+              <p className={styles.noResults}>No candidates found</p>
+            ) : (
+              filteredCandidates.map((candidate) => (
+                <div 
+                  key={candidate._id || candidate.id}
+                  className={`${styles.candidateCard} ${
+                    selectedCandidate?._id === candidate._id ? styles.selected : ''
+                  }`}
+                  onClick={() => handleCandidateSelect(candidate)}
+                >
+                  <div className={styles.cardContent}>
+                    <div className={styles.candidateAvatar}>
+                      <FaUserCircle className={styles.avatarIcon} />
+                    </div>
+                    <div className={styles.cardInfo}>
+                      <h3 className={styles.cardName}>{candidate.name}</h3>
+                      <p className={styles.cardRole}>{candidate.specialization}</p>
+                      <p className={styles.cardExperience}>{candidate.years_of_experience}+ years • {candidate.nationality}</p>
+                    </div>
+                    <button 
+                      className={styles.downloadButton}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleDownloadCV(candidate);
+                      }}
+                    >
+                      <FaDownload />
+                    </button>
                   </div>
-                  <div className={styles.cardInfo}>
-                    <h3 className={styles.cardName}>{candidate.name}</h3>
-                    <p className={styles.cardRole}>{candidate.specialization}</p>
-                    <p className={styles.cardExperience}>{candidate.years_of_experience}+ years • {candidate.nationality}</p>
-                  </div>
-                  <button 
-                    className={styles.downloadButton}
-                    onClick={handleDownloadCV}
-                  >
-                    <FaDownload />
+                </div>
+              ))
+            )}
+          </div>
+          
+          {selectedCandidate ? (
+            <div className={styles.previewSection}>
+              {/* Modern Profile Card Header */}
+              <div className={styles.profileCard}>
+                {/* Background with download button absolute positioned on top */}
+                <div className={styles.profileCardBackground}>
+                  <button className={styles.headerDownloadButton} onClick={() => handleDownloadCV(selectedCandidate)}>
+                    <FaEye className={styles.downloadIcon} /> 
+                    <span>Preview CV</span>
                   </button>
                 </div>
+                
+                <div className={styles.profileContent}>
+                  <div className={styles.previewAvatar}>
+                    <FaUserCircle className={styles.largeAvatarIcon} />
+                  </div>
+                  <div className={styles.profileTextContent}>
+                    <h2 className={styles.previewName}>{selectedCandidate.name}</h2>
+                    <div className={styles.roleBadge}>
+                      {selectedCandidate.specialization}
+                    </div>
+                  </div>
+                </div>
               </div>
-            ))
+              
+              {/* Candidate Information Sections */}
+              <div className={styles.infoContainer}>
+                {/* Contact Information Card */}
+                <div className={styles.infoCard}>
+                  <div className={styles.infoCardHeader}>
+                    <span className={styles.infoIcon}>📞</span>
+                    <h3 className={styles.infoTitle}>Contact Details</h3>
+                  </div>
+                  <div className={styles.infoCardContent}>
+                    <div className={styles.infoItem}>
+                      <span className={styles.infoLabel}>Email</span>
+                      <span className={styles.infoValue}>{selectedCandidate.email}</span>
+                    </div>
+                    <div className={styles.infoItem}>
+                      <span className={styles.infoLabel}>Phone</span>
+                      <span className={styles.infoValue}>{selectedCandidate.phone}</span>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Professional Details Card */}
+                <div className={styles.infoCard}>
+                  <div className={styles.infoCardHeader}>
+                    <span className={styles.infoIcon}>💼</span>
+                    <h3 className={styles.infoTitle}>Professional Summary</h3>
+                  </div>
+                  <div className={styles.infoCardContent}>
+                    <div className={styles.infoGrid}>
+                      <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>Experience</span>
+                        <span className={styles.infoValue}>
+                          <span className={styles.highlightedText}>{selectedCandidate.years_of_experience}+</span> years
+                        </span>
+                      </div>
+                      <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>Education</span>
+                        <span className={styles.infoValue}>{selectedCandidate.education}</span>
+                      </div>
+                      <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>Nationality</span>
+                        <span className={styles.infoValue}>{selectedCandidate.nationality}</span>
+                      </div>
+                      <div className={styles.infoItem}>
+                        <span className={styles.infoLabel}>Birth Date</span>
+                        <span className={styles.infoValue}>{selectedCandidate.date_of_birth || selectedCandidate.DOB}</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* No bottom download button anymore, moved to header */}
+              </div>
+            </div>
+          ) : (
+            <div className={styles.NoPreview}>
+              <p>No candidate selected</p>
+              <p><strong>Click on a candidate card</strong> to view their complete profile</p>
+            </div>
           )}
         </div>
-        {selectedCandidate && (
-          <div className={styles.previewSection}>
-            <div className={styles.previewHeader}>
-              <div className={styles.previewAvatar}>
-                <FaUserCircle className={styles.largeAvatarIcon} />
-              </div>
-              <div>
-                <h2 className={styles.candidateName}>{selectedCandidate.name}</h2>
-                <p className={styles.candidateRole}>{selectedCandidate.specialization}</p>
-              </div>
-            </div>
-            
-            <div className={styles.candidateDetails}>
-              <h3 className={styles.detailsTitle}>Contact Information</h3>
-              <p className={styles.candidateDetail}><strong>Email:</strong> {selectedCandidate.email}</p>
-              <p className={styles.candidateDetail}><strong>Phone:</strong> {selectedCandidate.phone}</p>
-              
-              <h3 className={styles.detailsTitle}>Professional Details</h3>
-              <p className={styles.candidateDetail}><strong>Education:</strong> {selectedCandidate.education}</p>
-              <p className={styles.candidateDetail}><strong>Experience:</strong> {selectedCandidate.years_of_experience}+ years</p>
-              
-              <h3 className={styles.detailsTitle}>Personal Information</h3>
-              <p className={styles.candidateDetail}><strong>Nationality:</strong> {selectedCandidate.nationality}</p>
-              <p className={styles.candidateDetail}><strong>Date of Birth:</strong> {selectedCandidate.DOB}</p>
-            </div>
-            
-            <button className={styles.downloadCVButton}>
-              <FaDownload className={styles.downloadIcon} />
-              Download CV
-            </button>
-          </div>
-        )} {!selectedCandidate && (
-          <p className={styles.NoPreview}>No Preview <br></br> Select Candidate </p>
-        )}
       </div>
     </div>
   );
 };
 
-export default SearchResults; 
+export default SearchResults;
