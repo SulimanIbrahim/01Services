@@ -205,11 +205,10 @@ async def login(request: dict):
         username = request.get("username")
         password = request.get("password")
         user = MONGO_DB["users"].find_one({"username": username})
-        # check expiry
+        if not user:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
         if user["expires_at"] < datetime.now():
             MONGO_DB["users"].delete_one({"username": username})
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        if not user:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
         if not bcrypt.verify(password, user["password"]):
             # print("Invalid credentials")
