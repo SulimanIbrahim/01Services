@@ -28,18 +28,18 @@ fclean: clean
 logs:
 	docker compose logs -f
 
-attach-backend:
+backend:
 	docker exec -it backend /bin/sh
 
-attach-frontend:
+frontend:
 	docker exec -it frontend /bin/sh
 
-attach-database:
+database:
 	docker exec -it mongo /bin/sh
 
-attach-nginx:
+nginx:
 	docker exec -it nginx /bin/sh
 
 re: down all-log
 
-.PHONY: all down clean fclean logs re all-log attach-backend attach-frontend attach-database attach-nginx up build
+.PHONY: all down clean fclean logs re all-log backend frontend database nginx up build

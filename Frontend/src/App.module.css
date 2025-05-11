@@ -8,6 +8,7 @@
 .mainContent {
   margin-top: 80px; /* Height of navbar */
   flex: 1;
+  /* height: auto; */
   display: flex;
   flex-direction: column;
-} 
+}
