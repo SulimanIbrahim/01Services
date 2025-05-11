@@ -247,9 +247,9 @@ fetch('http://localhost:8000/api/logout', {
 
 ---
 
-## 11. `POST /api/download_cv`
+## 11. `POST /api/mongo/download_cv`
 
-* **Path:** `/api/download_cv`
+* **Path:** `/api/mongo/download_cv`
 * **Description:** Downloads a candidate's CV file.
 * **Request Body:**
 
@@ -259,7 +259,7 @@ fetch('http://localhost:8000/api/logout', {
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/download_cv', {
+fetch('http://localhost:8000/api/mongo/download_cv', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ id: '...'})
