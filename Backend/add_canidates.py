@@ -1,4 +1,4 @@
-from main import Candidate
+from models import Candidate
 from pymongo import MongoClient
 
 
@@ -183,25 +183,52 @@ from pymongo import MongoClient
 #     cvPath: mustafaCV
 #   }
 
+# Backend/media/Abdullah Ghazi_CV.pdf
+# Backend/media/Abdulloh Rashidov_CV.pdf
+# Backend/media/Ahmed Hassan_CV.pdf
+# Backend/media/Ahmed_Salem_CV.pdf
+# Backend/media/Alexander_Derugo_CV.pdf
+# Backend/media/Alexandra_Ball_CV.pdf
+# Backend/media/Amina_Alnaqbi_CV.pdf
+# Backend/media/Ammar Albreiki_CV.pdf
+# Backend/media/Anas Ajaanan_CV.pdf
+# Backend/media/Bachir_Ammar_CV.pdf
+# Backend/media/Cristina Cestini_CV.pdf
+# Backend/media/Ilia_MAZOURINE_CV.pdf
+# Backend/media/Imran_Mustafa_CV.pdf
+# Backend/media/Jinxiu Yao_CV.pdf
+# Backend/media/Lara Elkhoury CV.pdf
+# Backend/media/Mariam Kovoor_CV.pdf
+# Backend/media/Mehrin Firdousi_CV.pdf
+# Backend/media/Mohammed Ehsan CV.pdf
+# Backend/media/Mustafa Radwan_CV.pdf
+# Backend/media/Nousheen_Ali_CV.pdf
+# Backend/media/Obada_Outabachi_CV.pdf
+# Backend/media/Oguz utku Aydemir_CV.pdf
+# Backend/media/Omar ElGhamry_CV.pdf
+# Backend/media/Raj_Rangwani_CV.pdf
+# Backend/media/ShamaAlmazrouei_CV.pdf
+# Backend/media/Sumaiya Fathima_CV.pdf
+# Backend/media/Syimyk Zhakypov_CV.pdf
+# Backend/media/WillemSmith_CV.pdf
+
 
 def add_candidate(MONGO_DB: MongoClient):
     if MONGO_DB["candidates"].count_documents({}) > 0:
         return
     l = []
-    l.append(Candidate(name="Bachir", email="bachir@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=4, specialization="Full Stack Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Sumaiya", email="sumaiya@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Software Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Obada", email="obada@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Full Stack Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Abdulloh", email="abdulloh@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Frontend Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Abdullah", email="abdullah@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Software Engineer", DOB="1990-01-01"))
-    l.append(Candidate(name="Amina", email="amina@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Software Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Syimyk", email="syimyk@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Full Stack Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Mariam", email="mariam@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Software Engineer", DOB="1990-01-01"))
-    l.append(Candidate(name="Alexandra", email="alexandra@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Frontend Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Mustafa", email="mustafa@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=4, specialization="Full Stack Developer", DOB="1990-01-01"))
-    l.append(Candidate(name="Alexandra", email="alexandra@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Frontend Developer", DOB="1990-01-01"))
-    
+    l.append(Candidate(name="Bachir Ammar", email="bachir@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=4, specialization="Full Stack Developer", DOB="1990-01-01", skills=["React", "Node.js", "JavaScript", "Python", "MongoDB"], CVPath="media/Bachir_Ammar_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Sumaiya Fathima", email="sumaiya@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Software Developer", DOB="1990-01-01", skills=["React", "JavaScript", "HTML/CSS", "Python", "SQL"], CVPath="media/Sumaiya_Fathima_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Obada Outabachi", email="obada@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Full Stack Developer", DOB="1990-01-01", skills=["React", "Node.js", "JavaScript", "TypeScript", "PostgreSQL"], CVPath="media/Obada_Outabachi_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Abdulloh Rashidov", email="abdulloh@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Frontend Developer", DOB="1990-01-01", skills=["React", "JavaScript", "HTML/CSS", "TypeScript", "Redux"], CVPath="media/Abdulloh_Rashidov_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Abdullah Rashidov", email="abdullah@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Software Engineer", DOB="1990-01-01", skills=["JavaScript", "Python", "React", "Node.js", "SQL"], CVPath="media/Abdullah_Rashidov_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Amina Alnqbi", email="amina@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Software Developer", DOB="1990-01-01", skills=["Java", "JavaScript", "React", "SQL", "HTML/CSS"], CVPath="media/Amina_Alnaqbi_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Syimyk Zhakypov", email="syimyk@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Full Stack Developer", DOB="1990-01-01", skills=["React", "Node.js", "JavaScript", "TypeScript", "PostgreSQL"], CVPath="media/Syimyk Zhakypov_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Mariam Kovoor", email="mariam@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=2, specialization="Software Engineer", DOB="1990-01-01", skills=["JavaScript", "Python", "React", "Node.js", "SQL"], CVPath="media/Mariam_Kovoor_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Alexandra Ball", email="alexandra@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=3, specialization="Frontend Developer", DOB="1990-01-01", skills=["React", "JavaScript", "HTML/CSS", "TypeScript", "Redux"], CVPath="media/Alexandra_Ball_CV.pdf", Photo="", PhotoBack=""))
+    l.append(Candidate(name="Mustafa Radwan", email="mustafa@gmail.com", nationality="UAE", phone="1234567890", education="Master's", years_of_experience=4, specialization="Full Stack Developer", DOB="1990-01-01", skills=["React", "Node.js", "JavaScript", "TypeScript", "PostgreSQL"], CVPath="media/Mustafa_Radwan_CV.pdf", Photo="", PhotoBack=""))
+
     for i in l:
         MONGO_DB["candidates"].insert_one(i.dict())
-    print("Candidates added successfully")
     
     return "Candidates added successfully"
