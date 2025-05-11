@@ -14,6 +14,7 @@ from fastapi import Depends
 from auth import JWTHandler, get_current_user
 import random
 import string
+from datetime import timedelta
 
 dotenv.load_dotenv()
 
