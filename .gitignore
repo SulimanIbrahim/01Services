@@ -7,4 +7,3 @@ node_modules
 *.pem
 __pycache__
 .env
-.DS_Store
