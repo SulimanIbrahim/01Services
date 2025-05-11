@@ -33,6 +33,7 @@ class Candidate(BaseModel):
     DOB: str  # Can be changed to a Date type if needed
 
 
+from add_canidates import add_candidate
 
 @app.get("/api/")
 async def root():
@@ -60,6 +61,9 @@ def mongo_to_dict(mongo_obj):
 @app.post("/api/mongo/get_candidate")
 async def get_candidate(request: dict):
     try:
+        # if MONvGO_DB["candidates"].find({}).count() == 0:
+        add_candidate(MONGO_DB)
+        print(request, 'get_candidate')
         specialization = request.get("specialization")
 
         # Validate that candidate_id is provided
@@ -110,6 +114,9 @@ async def create_candidate(request: dict):
 @app.post("/api/search_candidate")
 async def search_candidate(request: dict):
     try:
+        # if MONGO_DB["candidates"].find({}).count() == 0:
+        add_candidate(MONGO_DB)
+        print(request, 'search_candidate')
         search_query = request.get("query")
         # Validate that query is provided
         if not search_query:

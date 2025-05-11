@@ -1,0 +1,503 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #155f5d, #1a2b3c);
+  padding: 1.5rem;
+  padding-top: 35px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Add floating background elements similar to main page */
+.container::before,
+.container::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  filter: blur(20px);
+  z-index: 0;
+}
+
+.container::before {
+  width: 600px;
+  height: 600px;
+  top: -200px;
+  right: -100px;
+  animation: floatLarge 20s infinite linear;
+}
+
+.container::after {
+  width: 400px;
+  height: 400px;
+  bottom: -150px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.backButton {
+  padding: 0.6rem 1rem;
+  background-color: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #4b5563;
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.backButton:hover {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.searchAndFilterSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.searchContainer {
+  margin-bottom: 1.5rem;
+}
+
+.searchForm {
+  display: flex;
+  gap: 1rem;
+}
+
+.inputGroup {
+  flex: 1;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.searchButton {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 0.8rem 1.5rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.searchButton:hover {
+  background-color: #2563eb;
+}
+
+.searchIcon {
+  font-size: 0.9rem;
+}
+
+.filterSection {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 1.5rem;
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.filterHeader h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+}
+
+.filterIcon {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.roleFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.roleBtn {
+  background-color: #f3f4f6;
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.roleBtn:hover {
+  background-color: #e5e7eb;
+}
+
+.activeRole {
+  background-color: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.activeRole:hover {
+  background-color: #2563eb;
+}
+
+.resultsContainer {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 2rem;
+  height: calc(100vh - 280px);
+  overflow: hidden;
+}
+
+.listSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  overflow-y: auto;
+  height: 100%;
+}
+
+.candidateCard {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.candidateCard:hover {
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border-color: #d1d5db;
+}
+
+.selected {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.candidateAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.avatarIcon {
+  font-size: 2rem;
+  color: #9ca3af;
+}
+
+.cardInfo {
+  flex: 1;
+}
+
+.cardName {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+.cardRole {
+  margin: 0 0 0.3rem 0;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+
+.cardExperience {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.8rem;
+}
+
+.downloadButton {
+  background-color: #f3f4f6;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4b5563;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.downloadButton:hover {
+  background-color: #e5e7eb;
+  color: #3b82f6;
+}
+
+.previewSection {
+  background-color: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  height: 100%;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.previewHeader {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.previewAvatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.largeAvatarIcon {
+  font-size: 3rem;
+  color: #9ca3af;
+}
+
+.candidateName {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.5rem;
+  color: #111827;
+}
+
+.candidateRole {
+  margin: 0;
+  color: #4b5563;
+  font-size: 1rem;
+}
+
+.downloadButton {
+  background: #155f5d;
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 8px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: auto;
+  width: auto;
+}
+
+.downloadButton:hover {
+  background: #1a7573;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(21, 95, 93, 0.2);
+}
+
+.NoPreview{
+  background-color: #ffffff2b;
+    width: 100%;
+    text-align: center;
+    color: white;
+    padding-top: 14rem;
+    font-size: 25px;
+    border-radius: 24px;
+
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatLarge {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-50px, 50px) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+@keyframes floatMedium {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(50px, -30px) rotate(-180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(-360deg);
+  }
+}
+
+/* Scrollbar styling */
+.listSection::-webkit-scrollbar,
+.previewSection::-webkit-scrollbar {
+  width: 8px;
+}
+
+.listSection::-webkit-scrollbar-track,
+.previewSection::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+.listSection::-webkit-scrollbar-thumb,
+.previewSection::-webkit-scrollbar-thumb {
+  background: rgba(21, 95, 93, 0.5);
+  border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+  .resultsContainer {
+    grid-template-columns: 1fr;
+  }
+  
+  .previewSection {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-width: 500px;
+    height: 100vh;
+    z-index: 1000;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .previewSection.visible {
+    transform: translateX(0);
+  }
+} 
+
+.avatarImage {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  object-fit: cover;
+} 
+
+.flipContainer {
+  perspective: 1000px;
+  width: 100px; /* Adjust based on your needs */
+  height: 100px; /* Adjust based on your needs */
+  cursor: pointer;
+}
+
+.flipper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s;
+  transform-style: preserve-3d;
+}
+
+/* Flip on image hover */
+.flipContainer:hover .flipper {
+  transform: rotateY(180deg);
+}
+
+/* Flip on card selection */
+.selected .flipContainer .flipper {
+  transform: rotateY(180deg);
+}
+
+.front,
+.back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.front {
+  z-index: 2;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.cardPhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Optional: Add a subtle scale effect on hover */
+.flipContainer:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease;
+} 

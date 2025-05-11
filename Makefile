@@ -1,7 +1,7 @@
+all: up build
+
 all-log:
 	docker compose up --build
-
-all: up build
 
 up:
 	docker compose up -d
@@ -40,6 +40,6 @@ database:
 nginx:
 	docker exec -it nginx /bin/sh
 
-re: fclean all-log
+re: down all-log
 
 .PHONY: all down clean fclean logs re all-log backend frontend database nginx up build

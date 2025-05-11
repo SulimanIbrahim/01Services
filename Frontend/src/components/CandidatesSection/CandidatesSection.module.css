@@ -1,0 +1,136 @@
+.container {
+  max-width: 1400px;
+  margin: 80px auto 0;
+  padding: 2rem;
+  background: #fff;
+}
+
+.title {
+  color: #242d31;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  color: #4e636d;
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+/* SearchBar Styles */
+.searchContainer {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.searchSection {
+  margin-bottom: 1rem;
+}
+
+.searchWrapper {
+  display: flex;
+  gap: 1rem;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(36, 45, 49, 0.1);
+  border: 2px solid #155f5d;
+}
+
+.searchBar {
+  flex: 1;
+  padding: 1rem;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  color: #242d31;
+  background: transparent;
+}
+
+.searchBar::placeholder {
+  color: #4e636d;
+}
+
+.searchButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.5rem;
+  background: #3948f;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.searchButton:hover {
+  background: #242d31;
+  transform: translateY(-2px);
+}
+
+.searchIcon, .arrowIcon {
+  font-size: 1.2rem;
+}
+
+.showAllButton {
+  width: 100%;
+  padding: 1rem;
+  background: #155f5d;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 1rem;
+}
+
+.showAllButton:hover {
+  background: #4d4d4d;
+  transform: translateY(-2px);
+}
+
+/* Filter Tags */
+.filterTags {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+
+.filterTag {
+  padding: 0.5rem 1rem;
+  background: #4e636d;
+  color: white;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterTag:hover {
+  background: #242d31;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .title {
+    font-size: 2rem;
+  }
+
+  .searchWrapper {
+    flex-direction: column;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+}
