@@ -11,7 +11,7 @@ This document provides an overview of the available endpoints for managing candi
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/')
+fetch('https://localhost/api/')
   .then(response => response.json())
   .then(data => console.log(data));
 // Output: { message: "Hello World" }
@@ -26,7 +26,7 @@ fetch('http://localhost:8000/api/')
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/health')
+fetch('https://localhost/api/health')
   .then(response => response.json())
   .then(data => console.log(data));
 // Output: { status: "ok" }
@@ -41,7 +41,7 @@ fetch('http://localhost:8000/api/health')
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/mongo')
+fetch('https://localhost/api/mongo')
   .then(response => response.json())
   .then(data => console.log(data));
 // Output when Mongo is running:
@@ -62,7 +62,7 @@ fetch('http://localhost:8000/api/mongo')
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/mongo/get_candidate', {
+fetch('https://localhost/api/mongo/get_candidate', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ specialization: 'Data Science' })
@@ -98,7 +98,7 @@ fetch('http://localhost:8000/api/mongo/get_candidate', {
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/create_candidate', {
+fetch('https://localhost/api/create_candidate', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ candidate: {
@@ -132,7 +132,7 @@ fetch('http://localhost:8000/api/create_candidate', {
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/search_candidate', {
+fetch('https://localhost/api/search_candidate', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ query: 'Alice' })
