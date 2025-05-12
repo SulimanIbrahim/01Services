@@ -9,4 +9,4 @@ const CandidatesLayout = () => {
   );
 };
 
-export default CandidatesLayout; 
+export default CandidatesLayout; rf
