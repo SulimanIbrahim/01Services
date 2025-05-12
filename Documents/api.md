@@ -11,7 +11,7 @@ This document provides an overview of the available endpoints for managing candi
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/')
+fetch('https://localhost/api/')
   .then(response => response.json())
   .then(data => console.log(data));
 // Output: { message: "Hello World" }
@@ -26,7 +26,7 @@ fetch('http://localhost:8000/api/')
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/health')
+fetch('https://localhost/api/health')
   .then(response => response.json())
   .then(data => console.log(data));
 // Output: { status: "ok" }
@@ -41,7 +41,7 @@ fetch('http://localhost:8000/api/health')
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/mongo')
+fetch('https://localhost/api/mongo')
   .then(response => response.json())
   .then(data => console.log(data));
 // Output when Mongo is running:
@@ -62,7 +62,7 @@ fetch('http://localhost:8000/api/mongo')
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/mongo/get_candidate', {
+fetch('https://localhost/api/mongo/get_candidate', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ specialization: 'Data Science' })
@@ -98,7 +98,7 @@ fetch('http://localhost:8000/api/mongo/get_candidate', {
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/create_candidate', {
+fetch('https://localhost/api/create_candidate', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ candidate: {
@@ -110,6 +110,8 @@ fetch('http://localhost:8000/api/create_candidate', {
     years_of_experience: 5,
     specialization: 'Backend Development',
     DOB: '1990-05-12'
+    skills: ["Python", "Django", "SQL"]
+    CVPath: "..."
   } })
 })
   .then(res => res.json())
@@ -132,7 +134,7 @@ fetch('http://localhost:8000/api/create_candidate', {
 * **Example (JavaScript):**
 
 ```javascript
-fetch('http://localhost:8000/api/search_candidate', {
+fetch('https://localhost/api/search_candidate', {
   method: 'POST',
   headers: { 'Content-Type': 'application/json' },
   body: JSON.stringify({ query: 'Alice' })
@@ -141,6 +143,131 @@ fetch('http://localhost:8000/api/search_candidate', {
   .then(data => console.log(data));
 // Output:
 // { status: "ok", data: [ { _id: "60f...", name: "Alice", ... } ] }
+```
+
+---
+
+## 7. `POST /api/generate_visitor_account`
+
+* **Path:** `/api/generate_visitor_account`
+* **Description:** Generates a visitor account with a random username and password.
+* **Request Body:**
+
+  ```json
+  { "username": "<username>", "days": <days> }
+  ```
+* **Example (JavaScript):**
+
+```javascript
+fetch('https://localhost/api/generate_visitor_account', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username: 'visitor123', days: 7 })
+})
+  .then(res => res.json())
+  .then(data => console.log(data));
+// Output:
+// { status: "ok", data: { user: { username: "visitor123", password: "..." } } }
+```
+
+---
+
+## 8. `POST /api/login`
+
+* **Path:** `/api/login`
+* **Description:** Logs in a user by verifying their username and password.
+* **Request Body:**
+
+  ```json
+  { "username": "<username>", "password": "<password>" }
+  ```
+* **Example (JavaScript):**
+
+```javascript
+fetch('https://localhost/api/login', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ username: 'visitor123', password: '...'})
+})
+  .then(res => res.json())
+  .then(data => console.log(data));
+// Output:
+// { status: "ok", data: { token: "..." } }
+```
+
+---
+
+## 9. `POST /api/is_logged_in`
+
+* **Path:** `/api/is_logged_in`
+* **Description:** Checks if a user is logged in by verifying their access token.
+* **Request Body:**
+
+  ```json
+  { "token": "<token>" }
+  ```
+* **Example (JavaScript):**
+
+```javascript
+fetch('https://localhost/api/is_logged_in', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ token: '...'})
+})
+  .then(res => res.json())
+  .then(data => console.log(data));
+// Output:
+// { status: "ok", data: { is_logged_in: true } }
+```
+
+---
+
+## 10. `POST /api/logout`
+
+* **Path:** `/api/logout`
+* **Description:** Logs out a user by revoking their access token.
+* **Request Body:**
+
+  ```json
+  { "token": "<token>" }
+  ```
+* **Example (JavaScript):**
+
+```javascript
+fetch('https://localhost/api/logout', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ token: '...'})
+})
+  .then(res => res.json())
+  .then(data => console.log(data));
+// Output:
+// { status: "ok", data: { token: null } }
+```
+
+---
+
+## 11. `POST /api/mongo/download_cv`
+
+* **Path:** `/api/mongo/download_cv`
+* **Description:** Downloads a candidate's CV file.
+* **Request Body:**
+
+  ```json
+  { "id": "<candidate_id>" }
+  ```
+* **Example (JavaScript):**
+
+```javascript
+fetch('https://localhost/api/mongo/download_cv', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ id: '...'})
+})
+  .then(res => res.json())
+  .then(data => console.log(data));
+// Output:
+// { status: "ok", data: { CVPath: "..." } }
 ```
 
 ---
