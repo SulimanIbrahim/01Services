@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { FaUsers, FaLaptopCode, FaLightbulb, FaInfoCircle, FaEnvelope, FaUserCircle } from 'react-icons/fa';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { FaUsers, FaLaptopCode, FaLightbulb, FaInfoCircle, FaEnvelope, FaUserCircle, FaSignOutAlt } from 'react-icons/fa';
+import { useAuth } from '../Auth/AuthContext';
 import styles from './Navbar.module.css';
 import logo from '../../assets/3.png'; // Import the logo image
 
 const Navbar = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { isAuthenticated, logout } = useAuth();
   const [isScrolled, setIsScrolled] = useState(false);
 
   // Add scroll listener
@@ -65,6 +68,21 @@ const Navbar = () => {
             <FaEnvelope className={styles.navIcon} />
             <span>Contact</span>
           </Link>
+          
+          {isAuthenticated && (
+            <button 
+              className={styles.logoutButton}
+              onClick={async () => {
+                const success = await logout();
+                if (success) {
+                  navigate('/');
+                }
+              }}
+            >
+              <FaSignOutAlt className={styles.navIcon} />
+              <span>Logout</span>
+            </button>
+          )}
         </div>
       </div>
     </nav>

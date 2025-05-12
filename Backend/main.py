@@ -3,7 +3,7 @@ import os
 import dotenv
 from models import Candidate, User
 from pymongo import MongoClient
-from datetime import datetime
+from datetime import datetime, timedelta
 from beanie import Document
 from pydantic import BaseModel
 from fastapi import HTTPException, status, File, FastAPI

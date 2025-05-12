@@ -1,15 +1,57 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { setAuthToken, isLoggedIn } from '../../utils/auth';
+import { useAuth } from './AuthContext';
 import './Auth.css';
 
 const Auth = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { login, isAuthenticated } = useAuth();
 
-  const handleSubmit = (e) => {
+  // Redirect if already authenticated
+  useEffect(() => {
+    if (isAuthenticated) {
+      navigate('/candidates');
+    }
+  }, [isAuthenticated, navigate]);
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    navigate('/candidates');
+    setLoading(true);
+    setError('');
+    
+    try {
+      const response = await fetch('https://localhost/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+        credentials: 'include'
+      });
+      
+      const data = await response.json();
+      
+      if (data.status === "ok" && data.data.token) {
+        // Store token using the utility function
+        setAuthToken(data.data.token);
+        
+        // Update auth context
+        login(data.data.token);
+        
+        // Redirect to candidates page
+        navigate('/candidates');
+      } else {
+        setError('Login failed. Please check your credentials.');
+      }
+    } catch (err) {
+      console.error('Login error:', err);
+      setError('An error occurred. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -17,11 +59,13 @@ const Auth = () => {
       <div className="auth-form-side">
         <form className="auth-form" onSubmit={handleSubmit}>
           <h2 className="auth-title">Login</h2>
+          {error && <div className="auth-error">{error}</div>}
           <input
             type="text"
             placeholder="Username"
             value={username}
             onChange={(e) => setUsername(e.target.value)}
+            disabled={loading}
             required
           />
           <input
@@ -29,9 +73,12 @@ const Auth = () => {
             placeholder="Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            disabled={loading}
             required
           />
-          <button type="submit">Sign In</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Signing In...' : 'Sign In'}
+          </button>
         </form>
       </div>
       <div className="auth-image-side">

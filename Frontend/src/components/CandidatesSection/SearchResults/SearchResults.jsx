@@ -4,6 +4,7 @@ import FilterBar from './FilterBar';
 import styles from './SearchResults.module.css';
 import { FaUserCircle, FaSearch, FaDownload, FaFilter , FaEye} from 'react-icons/fa';
 import useCandidateStore from '../store/useCandidateStore';
+import { getAuthToken } from '../../../utils/auth';
 
 const SearchResults = () => {
   const location = useLocation();
@@ -211,10 +212,51 @@ const SearchResults = () => {
   };
 
   // Handle CV download
-  const handleDownloadCV = (e) => {
-    e.stopPropagation();
-    alert('CV download functionality would be implemented here');
-    // In a real app, this would trigger the download of the CV file
+  const handleDownloadCV = async (candidate) => {
+    try {
+      // Get auth token from cookie
+      const token = getAuthToken();
+      
+      if (!token) {
+        alert('Authentication required. Please log in to download CVs.');
+        navigate('/');
+        return;
+      }
+      
+      // Call the API to download CV
+      const response = await fetch('https://localhost/api/mongo/download_cv', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ 
+          token,
+          id: candidate._id 
+        }),
+        credentials: 'include'
+      });
+      
+      if (!response.ok) {
+        throw new Error('Failed to download CV');
+      }
+      
+      const data = await response.json();
+      
+      if (data.status === 'ok' && data.data.CVPath) {
+        // Create a link to download the file
+        const link = document.createElement('a');
+        link.href = data.data.CVPath;
+        link.target = '_blank';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } else {
+        alert('CV not available for this candidate.');
+      }
+    } catch (error) {
+      console.error('Error downloading CV:', error);
+      alert('Failed to download CV. Please try again later.');
+    }
   };
 
   const handleFilterChange = (newFilters) => {
