@@ -56,12 +56,13 @@
 
 .backButton {
   padding: 0.7rem 1.2rem;
-  background-color: white;
+  margin-bottom: 1rem;
+  background-color: #133458;
   border: none;
   border-radius: 12px;
   cursor: pointer;
   transition: all 0.3s ease;
-  color: #4b5563;
+  color: #ffffff;
   font-weight: 600;
   font-size: 0.9rem;
   display: inline-flex;
@@ -79,7 +80,7 @@
   top: 0;
   height: 100%;
   width: 3px;
-  background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+  background: linear-gradient(to bottom, #133458, #133458);
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -1239,6 +1240,60 @@
 .previewSection::-webkit-scrollbar-thumb {
   background: rgba(3, 76, 83, 0.5);
   border-radius: 4px;
+}
+
+/* Skills circles */
+.skillsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.skillCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #034C53, #123458);
+  color: white;
+  border-radius: 50px;
+  padding: 4px 10px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.skillCircle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.previewSkillsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.previewSkillCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #034C53, #123458);
+  color: white;
+  border-radius: 50px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s ease;
+}
+
+.previewSkillCircle:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Responsive design */

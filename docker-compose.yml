@@ -9,6 +9,7 @@ services:
       - "8000"
     volumes:
       - ./Backend:/app
+      - ./Backend/media:/app/media
     env_file:
       - .env
     networks:

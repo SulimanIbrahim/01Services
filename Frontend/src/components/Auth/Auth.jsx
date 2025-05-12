@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { setAuthToken, isLoggedIn } from '../../utils/auth';
 import { useAuth } from './AuthContext';
 import './Auth.css';
@@ -56,30 +56,39 @@ const Auth = () => {
 
   return (
     <div className="auth-split-screen">
-      <div className="auth-form-side">
-        <form className="auth-form" onSubmit={handleSubmit}>
-          <h2 className="auth-title">Login</h2>
-          {error && <div className="auth-error">{error}</div>}
-          <input
-            type="text"
-            placeholder="Username"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-            disabled={loading}
-            required
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            disabled={loading}
-            required
-          />
+      <div className="auth-form-container">
+        <h2>Login</h2>
+        {error && <div className="error-message">{error}</div>}
+        <form onSubmit={handleSubmit}>
+          <div className="form-group">
+            <label htmlFor="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              value={username}
+              onChange={(e) => setUsername(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </div>
+          <div className="form-group">
+            <label htmlFor="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              disabled={loading}
+            />
+          </div>
           <button type="submit" disabled={loading}>
-            {loading ? 'Signing In...' : 'Sign In'}
+            {loading ? 'Logging in...' : 'Login'}
           </button>
         </form>
+        <div className="auth-footer">
+          <Link to="/admin-login" className="admin-link">Admin Login</Link>
+        </div>
       </div>
       <div className="auth-image-side">
         {/* This can be replaced with an <img /> or background image later */}

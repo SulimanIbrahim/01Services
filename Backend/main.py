@@ -6,10 +6,14 @@ from pymongo import MongoClient
 from datetime import datetime, timedelta
 from beanie import Document
 from pydantic import BaseModel
-from fastapi import HTTPException, status, File, FastAPI
-from bson.objectid import ObjectId
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
+from fastapi import status
+from fastapi.staticfiles import StaticFiles
+import os
 from passlib.hash import bcrypt
+from bson.objectid import ObjectId
 from fastapi import Depends
 from auth import JWTHandler, get_current_user
 import random
@@ -24,9 +28,15 @@ MONGO_PASSWORD = os.getenv("ME_CONFIG_MONGODB_PASSWORD")
 MONGO_CLIENT = MongoClient(MONGO_URL)
 MONGO_DB = MONGO_CLIENT["admin"]
 
-
 app = FastAPI()
 
+# Mount static files directory for CV access
+static_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
+os.makedirs(static_dir, exist_ok=True)
+
+# Mount both at /static and /api/static to handle different routing scenarios
+app.mount("/static", StaticFiles(directory=static_dir), name="static")
+app.mount("/api/static", StaticFiles(directory=static_dir), name="api_static")
 
 from add_canidates import add_candidate
 
@@ -37,7 +47,6 @@ async def root():
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
-
 
 @app.get("/api/mongo")
 async def mongo():
@@ -167,8 +176,81 @@ async def download_cv(request: dict):
         # print(candidate)
         if not candidate:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Candidate not found")
-        # Return the CV file
-        return FileResponse(candidate["CVPath"])
+        # Get CV file path
+        cv_path = candidate.get("CVPath")
+        
+        # Check if CV path exists in the candidate record
+        if not cv_path:
+            return {"status": "error", "error": "No CV path available for this candidate"}
+        
+        # Helper function to resolve the actual file path with fallbacks
+        def resolve_cv_path(cv_path, candidate_name=None):
+            import os
+            
+            # These are the possible locations to check for CV files
+            possible_paths = []
+            
+            # Get the base directory
+            base_dir = os.path.dirname(os.path.abspath(__file__))
+            
+            # Add the original path
+            if not os.path.isabs(cv_path):
+                possible_paths.append(os.path.join(base_dir, cv_path))
+            else:
+                possible_paths.append(cv_path)
+                
+            # Try the extracted directory structure
+            filename = os.path.basename(cv_path)
+            
+            # Docker container paths (these are the most likely to work)
+            possible_paths.append("/app/media/CVs To Share June 2024/" + filename)
+            
+            # Also check in various locations
+            possible_paths.append(os.path.join(base_dir, "media", "CVs To Share June 2024", filename))
+            possible_paths.append(os.path.join(base_dir, "media", filename))
+            possible_paths.append(os.path.join("/app/media", filename))
+            
+            # Additionally, try to find by candidate name
+            if candidate_name:
+                candidate_name_clean = candidate_name.replace(" ", "_")
+                possible_paths.append(f"/app/media/CVs To Share June 2024/{candidate_name_clean}_CV.pdf")
+                possible_paths.append(f"/app/media/CVs To Share June 2024/{candidate_name_clean.split('_')[0]}_CV.pdf")
+            
+            # Check all paths
+            for path in possible_paths:
+                print(f"Checking path: {path}")
+                if os.path.exists(path):
+                    print(f"Found CV file at: {path}")
+                    return path
+                    
+            # No valid path found
+            return None
+        
+        # Use the helper function to resolve the file path
+        cv_file_path = resolve_cv_path(cv_path, candidate.get("name"))
+        
+        if not cv_file_path:
+            print(f"CV file not found for candidate: {candidate.get('name')}")
+            return {"status": "error", "error": "CV file not found in any of the expected locations"}
+        
+        # Return the file directly as a streaming response with appropriate headers
+        from fastapi.responses import FileResponse
+        
+        print(f"Serving file: {cv_file_path}")
+        
+        # Use FileResponse with headers for browser PDF preview
+        return FileResponse(
+            path=cv_file_path,
+            filename=os.path.basename(cv_file_path),
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f"inline; filename=\"CV_{candidate.get('name', 'candidate')}.pdf\"",
+                "X-Content-Type-Options": "nosniff",
+                "X-Frame-Options": "SAMEORIGIN",
+                "Access-Control-Allow-Origin": "*",  # Allow embedding in any site
+                "Cache-Control": "max-age=3600"  # Cache for 1 hour
+            }
+        )
     except HTTPException as e:
         # Handle validation errors or missing candidate ID
         return {"status": "error", "error": e.detail}

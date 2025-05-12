@@ -12,6 +12,16 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import styles from './App.module.css';
 
+// Admin components
+import AdminLayout from './components/Admin/AdminLayout';
+import AdminAuth from './components/Admin/Auth/AdminAuth';
+import Dashboard from './components/Admin/Dashboard/Dashboard';
+import VisitorAccounts from './components/Admin/AccountManagement/VisitorAccounts';
+import CandidateOverview from './components/Admin/CandidateOverview/CandidateOverview';
+import HRInsights from './components/Admin/HRInsights/HRInsights';
+import WorkshopsManagement from './components/Admin/WorkshopsManagement/WorkshopsManagement';
+import ProjectsManagement from './components/Admin/ProjectsManagement/ProjectsManagement';
+
 // Protected route component that redirects to login if not authenticated
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
@@ -33,10 +43,70 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <div className={styles.app}>
-          <Navbar />
-          <main className={styles.mainContent}>
-            <Routes>
+        <Routes>
+          {/* Admin routes without the main Navbar */}
+          <Route path="/admin-login" element={
+            <div className={styles.app}>
+              <main className={styles.mainContent}>
+                <AdminAuth />
+              </main>
+            </div>
+          } />
+          
+          <Route path="/admin" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <Dashboard />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          <Route path="/admin/visitor-accounts" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <VisitorAccounts />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          <Route path="/admin/candidate-overview" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <CandidateOverview />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          <Route path="/admin/hr-insights" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <HRInsights />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          <Route path="/admin/workshops" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <WorkshopsManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          <Route path="/admin/projects" element={
+            <ProtectedRoute>
+              <AdminLayout>
+                <ProjectsManagement />
+              </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          {/* Regular routes with Navbar */}
+          <Route path="/*" element={
+            <div className={styles.app}>
+              <Navbar />
+              <main className={styles.mainContent}>
+                <Routes>
               <Route path="/" element={<Auth />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/candidates" element={
@@ -65,11 +135,40 @@ function App() {
                 </ProtectedRoute>
               } />
               <Route path="/about" element={<About />} />
-              <Route path="/contact" element={<Contact />} />
-              {/* Add other routes */}
-            </Routes>
-          </main>
-        </div>
+                  <Route path="/" element={<Auth />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/candidates" element={
+                    <ProtectedRoute>
+                      <SearchBar />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/candidates/search" element={
+                    <ProtectedRoute>
+                      <SearchResults />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/workshops" element={
+                    <ProtectedRoute>
+                      <Workshops />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/workshop-registration" element={
+                    <ProtectedRoute>
+                      <Registration />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/innovation-hub" element={
+                    <ProtectedRoute>
+                      <InnovationHub />
+                    </ProtectedRoute>
+                  } />
+                  <Route path="/about" element={<About />} />
+                  <Route path="/contact" element={<Contact />} />
+                </Routes>
+              </main>
+            </div>
+          } />
+        </Routes>
       </Router>
     </AuthProvider>
   );

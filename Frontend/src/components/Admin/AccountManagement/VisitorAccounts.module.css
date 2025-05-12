@@ -1,0 +1,246 @@
+.accountsContainer {
+  padding: 10px;
+}
+
+.pageTitle {
+  margin-bottom: 24px;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #123458;
+}
+
+.accountsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.generatorCard,
+.existingAccountsCard {
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  font-size: 1.3rem;
+  color: #123458;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #eee;
+}
+
+.cardIcon {
+  margin-right: 10px;
+  color: #034C53;
+}
+
+.accountForm {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.errorMessage {
+  background-color: #fee;
+  color: #e74c3c;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formGroup label {
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+  color: #333;
+}
+
+.inputIcon {
+  margin-right: 8px;
+  color: #034C53;
+}
+
+.formGroup input {
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.formGroup input:focus {
+  outline: none;
+  border-color: #034C53;
+  box-shadow: 0 0 0 2px rgba(3, 76, 83, 0.1);
+}
+
+.generateButton {
+  background: linear-gradient(to right, #123458, #034C53);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 10px;
+}
+
+.generateButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.generateButton:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.newAccountInfo {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px dashed #ccc;
+}
+
+.newAccountInfo h3 {
+  margin-top: 0;
+  color: #27ae60;
+  margin-bottom: 15px;
+}
+
+.credentialsBox {
+  background-color: #f9f9f9;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
+
+.credentialItem {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 15px;
+}
+
+.credentialLabel {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.credentialValue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 1rem;
+}
+
+.copyButton {
+  background: none;
+  border: none;
+  color: #034C53;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s ease;
+}
+
+.copyButton:hover {
+  color: #123458;
+}
+
+.copySuccess {
+  text-align: center;
+  color: #27ae60;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+.copyAllButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background-color: #f2f2f2;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copyAllButton:hover {
+  background-color: #e6e6e6;
+}
+
+.buttonIcon {
+  margin-right: 8px;
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.accountsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.accountsTable th,
+.accountsTable td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.accountsTable th {
+  font-weight: 600;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+.expiredAccount {
+  opacity: 0.7;
+}
+
+.statusBadge {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.activeBadge {
+  background-color: #d4f8e8;
+  color: #1fa463;
+}
+
+.expiredBadge {
+  background-color: #fee;
+  color: #e74c3c;
+}
+
+@media (max-width: 992px) {
+  .accountsGrid {
+    grid-template-columns: 1fr;
+  }
+}
