@@ -2,6 +2,7 @@ import os
 from pydantic import BaseModel
 from datetime import datetime
 
+
 # Define the Candidate class using Pydantic
 class Candidate(BaseModel):
     name: str

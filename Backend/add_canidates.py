@@ -2,6 +2,7 @@ from models import Candidate
 from pymongo import MongoClient
 
 
+
 #{
 #     id: 1,
 #     name: 'Bachir Ammar',

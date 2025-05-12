@@ -15,6 +15,7 @@ from auth import JWTHandler, get_current_user
 import random
 import string
 
+
 dotenv.load_dotenv()
 
 MONGO_URL = os.getenv("ME_CONFIG_MONGODB_URL")
