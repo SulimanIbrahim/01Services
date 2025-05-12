@@ -2,7 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar/Navbar';
 import Auth from './components/Auth/Auth';
-import SearchBar from './components/CandidatesSection/SearchBar';
+import SearchBar from './components/CandidatesSection/SearchBar/SearchBar';
 import SearchResults from './components/CandidatesSection/SearchResults/SearchResults';
 import Workshops from './components/WorkshopsSection/Workshops';
 import Registration from './components/WorkshopsSection/Registration/Registration';
