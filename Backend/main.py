@@ -13,7 +13,7 @@ import os
 import sys
 import uuid
 import pymongo
-from . import mongodb_init
+import mongodb_init
 from fastapi.encoders import jsonable_encoder
 from fastapi.staticfiles import StaticFiles
 import os
@@ -72,10 +72,22 @@ def mongo_to_dict(mongo_obj):
 @app.post("/api/mongo/get_candidate")
 async def get_candidate(request: dict):
     try:
-        # if MONvGO_DB["candidates"].find({}).count() == 0:
+        # Check token and validate
         token = request.get("token")
-        if not token or not MONGO_DB["users"].find_one({"access_token": token}):
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+        
+        # Try to decode the token to check validity and get user_type
+        try:
+            payload = JWTHandler().decode_token(token)
+            user_type = payload.get("user_type", "regular")
+        except Exception:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+        
+        # For student tokens, don't check against users collection, just validate the token
+        if user_type != "student":
+            # For regular users, check if they exist in the database
+            if not MONGO_DB["users"].find_one({"access_token": token}):
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+                
         add_candidate(MONGO_DB)
         print(request, 'get_candidate')
         specialization = request.get("specialization")
@@ -126,21 +138,33 @@ async def create_candidate(request: dict):
 
 # No file upload endpoint needed - files will be handled as paths only
 
-@app.post("/api/search_candidate")
+@app.post("/api/mongo/search_candidate")
 async def search_candidate(request: dict):
     try:
-        # if MONGO_DB["candidates"].find({}).count() == 0:
-        add_candidate(MONGO_DB)
+        query = request.get("query")
         token = request.get("token")
+        
         if not token:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        # check expiry
-        user = MONGO_DB["users"].find_one({"access_token": token})
-        if not user:
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        if user["expires_at"] < datetime.now():
-            MONGO_DB["users"].delete_one({"access_token": token})
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+        
+        # Try to decode the token to check validity and get user_type
+        try:
+            payload = JWTHandler().decode_token(token)
+            user_type = payload.get("user_type", "regular")
+        except Exception:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+            
+        # For student tokens, don't check in users collection
+        if user_type != "student":
+            # For regular users, verify in database
+            user = MONGO_DB["users"].find_one({"access_token": token})
+            if not user:
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+                
+            # Check expiry if applicable
+            if "expires_at" in user and user["expires_at"] < datetime.now():
+                MONGO_DB["users"].delete_one({"access_token": token})
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account expired")
         print(request, 'search_candidate')
         search_query = request.get("query")
         # Validate that query is provided
@@ -166,13 +190,25 @@ async def download_cv(request: dict):
         token = request.get("token")
         if not token:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        # check expiry
-        user = MONGO_DB["users"].find_one({"access_token": token})
-        if not user:
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        if user["expires_at"] < datetime.now():
-            MONGO_DB["users"].delete_one({"access_token": token})
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+            
+        # Try to decode the token to check validity and get user_type
+        try:
+            payload = JWTHandler().decode_token(token)
+            user_type = payload.get("user_type", "regular")
+        except Exception:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+            
+        # For student tokens, don't check in users collection
+        if user_type != "student":
+            # For regular users, verify in database
+            user = MONGO_DB["users"].find_one({"access_token": token})
+            if not user:
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+                
+            # Check expiry if applicable
+            if "expires_at" in user and user["expires_at"] < datetime.now():
+                MONGO_DB["users"].delete_one({"access_token": token})
+                raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account expired")
         # print(request, 'download_cv')
         # print(request.get("id"))
         candidate_id = request.get("id")
@@ -296,18 +332,26 @@ async def login(request: dict):
         username = request.get("username")
         password = request.get("password")
         user = MONGO_DB["users"].find_one({"username": username})
-        # check expiry
-        if user["expires_at"] < datetime.now():
-            MONGO_DB["users"].delete_one({"username": username})
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+        
         if not user:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+        
+        # Check expiry if it exists
+        if "expires_at" in user and user["expires_at"] < datetime.now():
+            MONGO_DB["users"].delete_one({"username": username})
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account has expired")
+            
         if not bcrypt.verify(password, user["password"]):
-            # print("Invalid credentials")
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        Token = JWTHandler().encode_token(username)
+        
+        # Determine user type (default to "regular" if not specified)
+        user_type = user.get("_type", "regular")
+        
+        # Create token with user type
+        Token = JWTHandler().encode_token(username, user_type=user_type)
         MONGO_DB["users"].update_one({"username": username}, {"$set": {"access_token": Token}})
-        return {"status": "ok", "data": {"token": Token}}
+        
+        return {"status": "ok", "data": {"token": Token, "user_type": user_type}}
     except HTTPException as e:
         # Handle validation errors or missing user data
         return {"status": "error", "error": e.detail}
@@ -319,14 +363,34 @@ async def login(request: dict):
 async def is_logged_in(request: dict):
     try:
         token = request.get("token")
+        if not token:
+            return {"status": "error", "error": "No token provided"}
+            
+        # First validate the token structure and signature
+        try:
+            payload = JWTHandler().decode_token(token)
+            username = payload["sub"]
+            user_type = payload.get("user_type", "regular")
+        except Exception:
+            return {"status": "error", "error": "Invalid token"}
+        
+        # Then find the user in database
         user = MONGO_DB["users"].find_one({"access_token": token})
-        # check expiry
-        if user["expires_at"] < datetime.now():
-            MONGO_DB["users"].delete_one({"access_token": token})
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+        
+        # If token is valid but not found in database
         if not user:
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
-        return {"status": "ok", "data": {"is_logged_in": True}}
+            # For student tokens (from student portal), we want to keep them valid
+            # even if they're not in regular users collection
+            if user_type == "student":
+                return {"status": "ok", "data": {"is_logged_in": True, "user_type": "student"}}
+            return {"status": "error", "error": "User not found"}
+        
+        # Check expiry if applicable
+        if "expires_at" in user and user["expires_at"] < datetime.now():
+            MONGO_DB["users"].delete_one({"access_token": token})
+            return {"status": "error", "error": "Account expired"}
+        
+        return {"status": "ok", "data": {"is_logged_in": True, "user_type": user.get("_type", "regular")}}
     except HTTPException as e:
         # Handle validation errors or missing user data
         return {"status": "error", "error": e.detail}
@@ -340,17 +404,82 @@ async def logout(request: dict):
         token = request.get("token")
         if not token:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+            
+        # Try to decode the token to check validity and get user_type
+        try:
+            payload = JWTHandler().decode_token(token)
+            user_type = payload.get("user_type", "regular")
+        except Exception:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+        
+        # For student tokens, just return success without modifying database
+        # This is because student tokens are managed separately in the student portal
+        if user_type == "student":
+            return {"status": "ok", "data": {"token": None}}
+            
+        # For regular users
         user = MONGO_DB["users"].find_one({"access_token": token})
-        # check expiry
-        if user["expires_at"] < datetime.now():
-            MONGO_DB["users"].delete_one({"access_token": token})
-            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
         if not user:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+            
+        # Check expiry if applicable
+        if "expires_at" in user and user["expires_at"] < datetime.now():
+            MONGO_DB["users"].delete_one({"access_token": token})
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account expired")
+            
         MONGO_DB["users"].update_one({"access_token": token}, {"$set": {"access_token": None}})
         return {"status": "ok", "data": {"token": None}}
     except HTTPException as e:
         return {"status": "error", "error": e.detail}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+
+@app.post("/api/student/login")
+async def student_login(request: dict):
+    try:
+        username = request.get("username")
+        password = request.get("password")
+        
+        # Validate that username and password are provided
+        if not username or not password:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Username and password are required")
+        
+        # Here you would typically validate against 42 Intra credentials or your student database
+        # For this implementation, we'll create a JWT token with user_type="student"
+        
+        # Generate a token specifically marked as a student token
+        token = JWTHandler().encode_token(username, user_type="student")
+        
+        # We don't store student tokens in the regular users collection
+        # They are handled separately by the student portal authentication system
+        
+        return {"status": "ok", "data": {"token": token, "user_type": "student"}}
+    except HTTPException as e:
+        return {"status": "error", "error": e.detail}
+    except Exception as e:
+        return {"status": "error", "error": str(e)}
+
+@app.post("/api/student/logout")
+async def student_logout(request: dict):
+    try:
+        token = request.get("token")
+        if not token:
+            return {"status": "ok", "data": {"token": None}}
+            
+        # For student tokens, we don't need to update any database
+        # We just need to validate that it's a student token
+        try:
+            payload = JWTHandler().decode_token(token)
+            user_type = payload.get("user_type", "")
+            
+            if user_type != "student":
+                return {"status": "error", "error": "Not a student token"}
+                
+        except Exception:
+            return {"status": "error", "error": "Invalid token"}
+            
+        # Just return success - the frontend will handle removing the token cookie
+        return {"status": "ok", "data": {"token": None}}
     except Exception as e:
         return {"status": "error", "error": str(e)}
 

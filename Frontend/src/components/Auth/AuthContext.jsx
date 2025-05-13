@@ -1,5 +1,5 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import { getAuthToken, isLoggedIn, logout } from '../../utils/auth';
+import { getAuthToken, getUserType, isLoggedIn, logout } from '../../utils/auth';
 
 // Create auth context
 const AuthContext = createContext(null);
@@ -14,7 +14,9 @@ export const AuthProvider = ({ children }) => {
     const checkAuth = async () => {
       const loggedIn = await isLoggedIn();
       if (loggedIn) {
-        setUser({ token: getAuthToken() });
+        const token = getAuthToken();
+        const userType = getUserType();
+        setUser({ token, userType });
       } else {
         setUser(null);
       }
@@ -35,17 +37,20 @@ export const AuthProvider = ({ children }) => {
   };
 
   // Set user after login
-  const handleLogin = (token) => {
-    setUser({ token });
+  const handleLogin = (token, userType = 'regular') => {
+    setUser({ token, userType });
   };
 
   // Auth context value
   const value = {
     user,
     isAuthenticated: !!user,
+    userType: user ? user.userType : null,
     loading,
     login: handleLogin,
-    logout: handleLogout
+    logout: handleLogout,
+    isStudent: user ? user.userType === 'student' : false,
+    isRegularUser: user ? user.userType === 'regular' : false
   };
 
   return (

@@ -27,7 +27,7 @@ import StudentPortalLayout from './components/StudentPortal/Layout/StudentPortal
 import ProfileForm from './components/StudentPortal/ProfileForm/ProfileForm';
 import StudentWorkshops from './components/StudentPortal/Workshops/Workshops';
 
-// Protected route component that redirects to login if not authenticated
+// Base protected route that checks if user is authenticated
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
   
@@ -39,6 +39,50 @@ const ProtectedRoute = ({ children }) => {
   // Redirect to login if not authenticated
   if (!isAuthenticated) {
     return <Navigate to="/" replace />;
+  }
+  
+  return children;
+};
+
+// Protected route for regular users only (not students)
+const RegularUserRoute = ({ children }) => {
+  const { isAuthenticated, loading, isStudent } = useAuth();
+  
+  // Show a loading indicator while checking authentication status
+  if (loading) {
+    return <div className={styles.loading}>Loading...</div>;
+  }
+  
+  // Redirect to login if not authenticated
+  if (!isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+  
+  // Redirect students to their portal
+  if (isStudent) {
+    return <Navigate to="/student/profile" replace />;
+  }
+  
+  return children;
+};
+
+// Protected route for students only
+const StudentRoute = ({ children }) => {
+  const { isAuthenticated, loading, isStudent } = useAuth();
+  
+  // Show a loading indicator while checking authentication status
+  if (loading) {
+    return <div className={styles.loading}>Loading...</div>;
+  }
+  
+  // Redirect to login if not authenticated
+  if (!isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+  
+  // Redirect non-students to main portal
+  if (!isStudent) {
+    return <Navigate to="/candidates" replace />;
   }
   
   return children;
@@ -106,21 +150,21 @@ function App() {
             </ProtectedRoute>
           } />
           
-          {/* Student Portal routes */}
+          {/* Student Portal routes - only accessible to students */}
           <Route path="/student/profile" element={
-            <ProtectedRoute>
+            <StudentRoute>
               <StudentPortalLayout>
                 <ProfileForm />
               </StudentPortalLayout>
-            </ProtectedRoute>
+            </StudentRoute>
           } />
           
           <Route path="/student/workshops" element={
-            <ProtectedRoute>
+            <StudentRoute>
               <StudentPortalLayout>
                 <StudentWorkshops />
               </StudentPortalLayout>
-            </ProtectedRoute>
+            </StudentRoute>
           } />
           
           {/* Regular routes with Navbar */}
@@ -132,57 +176,57 @@ function App() {
               <Route path="/" element={<Auth />} />
               <Route path="/auth" element={<Auth />} />
               <Route path="/candidates" element={
-                <ProtectedRoute>
+                <RegularUserRoute>
                   <SearchBar />
-                </ProtectedRoute>
+                </RegularUserRoute>
               } />
               <Route path="/candidates/search" element={
-                <ProtectedRoute>
+                <RegularUserRoute>
                   <SearchResults />
-                </ProtectedRoute>
+                </RegularUserRoute>
               } />
               <Route path="/workshops" element={
-                <ProtectedRoute>
+                <RegularUserRoute>
                   <Workshops />
-                </ProtectedRoute>
+                </RegularUserRoute>
               } />
               <Route path="/workshop-registration" element={
-                <ProtectedRoute>
+                <RegularUserRoute>
                   <Registration />
-                </ProtectedRoute>
+                </RegularUserRoute>
               } />
               <Route path="/innovation-hub" element={
-                <ProtectedRoute>
+                <RegularUserRoute>
                   <InnovationHub />
-                </ProtectedRoute>
+                </RegularUserRoute>
               } />
               <Route path="/about" element={<About />} />
                   <Route path="/" element={<Auth />} />
                   <Route path="/auth" element={<Auth />} />
                   <Route path="/candidates" element={
-                    <ProtectedRoute>
+                    <RegularUserRoute>
                       <SearchBar />
-                    </ProtectedRoute>
+                    </RegularUserRoute>
                   } />
                   <Route path="/candidates/search" element={
-                    <ProtectedRoute>
+                    <RegularUserRoute>
                       <SearchResults />
-                    </ProtectedRoute>
+                    </RegularUserRoute>
                   } />
                   <Route path="/workshops" element={
-                    <ProtectedRoute>
+                    <RegularUserRoute>
                       <Workshops />
-                    </ProtectedRoute>
+                    </RegularUserRoute>
                   } />
                   <Route path="/workshop-registration" element={
-                    <ProtectedRoute>
+                    <RegularUserRoute>
                       <Registration />
-                    </ProtectedRoute>
+                    </RegularUserRoute>
                   } />
                   <Route path="/innovation-hub" element={
-                    <ProtectedRoute>
+                    <RegularUserRoute>
                       <InnovationHub />
-                    </ProtectedRoute>
+                    </RegularUserRoute>
                   } />
                   <Route path="/about" element={<About />} />
                   <Route path="/contact" element={<Contact />} />

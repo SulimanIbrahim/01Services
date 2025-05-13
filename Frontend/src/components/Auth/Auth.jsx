@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { setAuthToken, isLoggedIn } from '../../utils/auth';
+import { setAuthToken, isLoggedIn, getUserType } from '../../utils/auth';
 import { useAuth } from './AuthContext';
 import './Auth.css';
 
@@ -16,7 +16,13 @@ const Auth = () => {
   // Redirect if already authenticated
   useEffect(() => {
     if (isAuthenticated) {
-      navigate('/candidates');
+      // Check user type to determine where to navigate
+      const userType = getUserType();
+      if (userType === 'student') {
+        navigate('/student/profile');
+      } else {
+        navigate('/candidates');
+      }
     }
   }, [isAuthenticated, navigate]);
 
@@ -36,13 +42,16 @@ const Auth = () => {
       const data = await response.json();
       
       if (data.status === "ok" && data.data.token) {
-        // Store token using the utility function
-        setAuthToken(data.data.token);
+        // Get user type from response or default to 'regular'
+        const userType = data.data.user_type || 'regular';
         
-        // Update auth context
-        login(data.data.token);
+        // Store token and user type using the utility function
+        setAuthToken(data.data.token, userType);
         
-        // Redirect to candidates page
+        // Update auth context with token and user type
+        login(data.data.token, userType);
+        
+        // Redirect to candidates page for regular users
         navigate('/candidates');
       } else {
         setError('Login failed. Please check your credentials.');
@@ -55,18 +64,42 @@ const Auth = () => {
     }
   };
 
-  const handleIntraLogin = () => {
+  const handleIntraLogin = async () => {
     setLoading(true);
-    // Mock authentication with Intra - in a real implementation, this would redirect to OAuth
-    setTimeout(() => {
-      // Create a mock token for the student
-      const mockToken = 'student_' + Math.random().toString(36).substring(2, 15);
-      setAuthToken(mockToken);
-      login(mockToken);
+    setError('');
+    
+    try {
+      // Call the student-specific login endpoint
+      const response = await fetch('https://localhost/api/student/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: 'student_' + Math.random().toString(36).substring(2, 6), // Generate random student username
+          password: 'intra_auth' // In a real implementation, this would use OAuth tokens
+        }),
+        credentials: 'include'
+      });
       
-      // Redirect to student portal
-      navigate('/student/profile');
-    }, 1000);
+      const data = await response.json();
+      
+      if (data.status === "ok" && data.data.token) {
+        // Store token with user_type=student
+        setAuthToken(data.data.token, 'student');
+        
+        // Update auth context
+        login(data.data.token, 'student');
+        
+        // Redirect to student portal
+        navigate('/student/profile');
+      } else {
+        setError('Student login failed. Please try again.');
+      }
+    } catch (err) {
+      console.error('Student login error:', err);
+      setError('An error occurred during student login. Please try again later.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
