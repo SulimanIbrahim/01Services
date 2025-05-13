@@ -3,13 +3,18 @@ import os
 import dotenv
 from models import Candidate, User
 from pymongo import MongoClient
-from datetime import datetime, timedelta
-from beanie import Document
+from fastapi import FastAPI, HTTPException, status
+import uvicorn
 from pydantic import BaseModel
-from fastapi import FastAPI, HTTPException
+from typing import Optional, List
+from datetime import datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
-from fastapi import status
+import os
+import sys
+import uuid
+import pymongo
+from . import mongodb_init
+from fastapi.encoders import jsonable_encoder
 from fastapi.staticfiles import StaticFiles
 import os
 from passlib.hash import bcrypt
@@ -29,6 +34,8 @@ MONGO_CLIENT = MongoClient(MONGO_URL)
 MONGO_DB = MONGO_CLIENT["admin"]
 
 app = FastAPI()
+
+# File paths will be handled as simple strings in the Candidate model
 
 # Mount static files directory for CV access
 static_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media")
@@ -116,6 +123,8 @@ async def create_candidate(request: dict):
     except Exception as e:
         # Handle unexpected errors
         return {"status": "error", "error": str(e)}
+
+# No file upload endpoint needed - files will be handled as paths only
 
 @app.post("/api/search_candidate")
 async def search_candidate(request: dict):

@@ -34,6 +34,13 @@ export const isLoggedIn = async () => {
     return false;
   }
   
+  // Special handling for student tokens (for demo purposes)
+  // In a real application, all tokens would be validated with the server
+  if (token.startsWith('student_')) {
+    console.log('Student token detected, bypassing server validation');
+    return true;
+  }
+  
   try {
     const response = await fetch('https://localhost/api/is_logged_in', {
       method: 'POST',

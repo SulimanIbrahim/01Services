@@ -9,6 +9,7 @@ const Auth = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [isStudent, setIsStudent] = useState(false);
   const navigate = useNavigate();
   const { login, isAuthenticated } = useAuth();
 
@@ -54,38 +55,81 @@ const Auth = () => {
     }
   };
 
+  const handleIntraLogin = () => {
+    setLoading(true);
+    // Mock authentication with Intra - in a real implementation, this would redirect to OAuth
+    setTimeout(() => {
+      // Create a mock token for the student
+      const mockToken = 'student_' + Math.random().toString(36).substring(2, 15);
+      setAuthToken(mockToken);
+      login(mockToken);
+      
+      // Redirect to student portal
+      navigate('/student/profile');
+    }, 1000);
+  };
+
   return (
     <div className="auth-split-screen">
       <div className="auth-form-container">
         <h2>Login</h2>
-        {error && <div className="error-message">{error}</div>}
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="username">Username</label>
-            <input
-              type="text"
-              id="username"
-              value={username}
-              onChange={(e) => setUsername(e.target.value)}
-              required
-              disabled={loading}
-            />
-          </div>
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-              disabled={loading}
-            />
-          </div>
-          <button type="submit" disabled={loading}>
-            {loading ? 'Logging in...' : 'Login'}
+        <div className="login-toggle">
+          <button 
+            className={!isStudent ? "toggle-active" : "toggle-inactive"}
+            onClick={() => setIsStudent(false)}
+          >
+            Regular Login
           </button>
-        </form>
+          <button 
+            className={isStudent ? "toggle-active" : "toggle-inactive"}
+            onClick={() => setIsStudent(true)}
+          >
+            Student Login
+          </button>
+        </div>
+        {error && <div className="error-message">{error}</div>}
+        
+        {isStudent ? (
+          <div className="student-login-container">
+            <p>42 Network Students Login</p>
+            <button 
+              className="intra-login-button" 
+              onClick={handleIntraLogin} 
+              disabled={loading}
+            >
+              {loading ? 'Connecting...' : 'Login with Intra'}
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit}>
+            <div className="form-group">
+              <label htmlFor="username">Username</label>
+              <input
+                type="text"
+                id="username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                required
+                disabled={loading}
+              />
+            </div>
+            <div className="form-group">
+              <label htmlFor="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+                disabled={loading}
+              />
+            </div>
+            <button type="submit" disabled={loading}>
+              {loading ? 'Logging in...' : 'Login'}
+            </button>
+          </form>
+        )}
+        
         <div className="auth-footer">
           <Link to="/admin-login" className="admin-link">Admin Login</Link>
         </div>

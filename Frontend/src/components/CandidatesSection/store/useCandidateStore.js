@@ -200,4 +200,4 @@ const useCandidateStore = create((set, get) => ({
   }
 }));
 
-export default useCandidateStore;  
+export default useCandidateStore;

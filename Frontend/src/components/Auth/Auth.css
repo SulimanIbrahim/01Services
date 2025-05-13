@@ -106,6 +106,79 @@ button[type="submit"]:disabled {
   text-align: center;
 }
 
+/* Login toggle styles */
+.login-toggle {
+  display: flex;
+  width: 100%;
+  max-width: 400px;
+  margin-bottom: 1.5rem;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #ddd;
+}
+
+.login-toggle button {
+  flex: 1;
+  padding: 0.8rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.toggle-active {
+  background-color: #1d5150;
+  color: white;
+}
+
+.toggle-inactive {
+  background-color: #f5f5f5;
+  color: #555;
+}
+
+/* Student login container styles */
+.student-login-container {
+  background-color: white;
+  padding: 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.student-login-container p {
+  margin-bottom: 1.5rem;
+  color: #555;
+  font-size: 1.1rem;
+}
+
+.intra-login-button {
+  padding: 0.8rem 1.5rem;
+  background-color: #00babc;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.intra-login-button:hover {
+  background-color: #019092;
+}
+
+.intra-login-button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
 .admin-link {
   color: #123458;
   text-decoration: none;

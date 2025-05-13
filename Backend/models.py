@@ -1,5 +1,6 @@
 import os
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
+from typing import Optional
 from datetime import datetime
 
 # Define the Candidate class using Pydantic
@@ -15,7 +16,7 @@ class Candidate(BaseModel):
     DOB: str
     CVPath: str
     Photo: str
-    PhotoBack: str
+    PhotoBack: Optional[str] = Field(default='default-photo-back.jpg')
 
 class User(BaseModel):
     username: str

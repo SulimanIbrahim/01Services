@@ -22,6 +22,11 @@ import HRInsights from './components/Admin/HRInsights/HRInsights';
 import WorkshopsManagement from './components/Admin/WorkshopsManagement/WorkshopsManagement';
 import ProjectsManagement from './components/Admin/ProjectsManagement/ProjectsManagement';
 
+// Student Portal components
+import StudentPortalLayout from './components/StudentPortal/Layout/StudentPortalLayout';
+import ProfileForm from './components/StudentPortal/ProfileForm/ProfileForm';
+import StudentWorkshops from './components/StudentPortal/Workshops/Workshops';
+
 // Protected route component that redirects to login if not authenticated
 const ProtectedRoute = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
@@ -98,6 +103,23 @@ function App() {
               <AdminLayout>
                 <ProjectsManagement />
               </AdminLayout>
+            </ProtectedRoute>
+          } />
+          
+          {/* Student Portal routes */}
+          <Route path="/student/profile" element={
+            <ProtectedRoute>
+              <StudentPortalLayout>
+                <ProfileForm />
+              </StudentPortalLayout>
+            </ProtectedRoute>
+          } />
+          
+          <Route path="/student/workshops" element={
+            <ProtectedRoute>
+              <StudentPortalLayout>
+                <StudentWorkshops />
+              </StudentPortalLayout>
             </ProtectedRoute>
           } />
           
