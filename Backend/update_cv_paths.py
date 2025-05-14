@@ -1,59 +1,43 @@
-#!/usr/bin/env python3
-from pymongo import MongoClient
 import os
-import glob
-from bson import ObjectId
-import sys
 
-# Connect to MongoDB
-client = MongoClient("mongodb://localhost:27017/")
-db = client["candidate_db"]  # Replace with your actual database name
-collection = db["candidates"]
 
-# Path to the CV files
-cv_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "media", "CVs To Share June 2024")
+# Helper function to resolve the actual file path with fallbacks
+def resolve_cv_path(cv_path, candidate_name=None):
+    # These are the possible locations to check for CV files
+    possible_paths = []
 
-# Get all PDF files
-cv_files = glob.glob(os.path.join(cv_dir, "*.pdf"))
-
-print(f"Found {len(cv_files)} CV files in {cv_dir}")
-
-# Update count
-updated = 0
-not_found = 0
-
-# Get all candidates
-candidates = list(collection.find())
-print(f"Found {len(candidates)} candidates in database")
-
-# Process each candidate
-for candidate in candidates:
-    name = candidate.get("name", "").strip()
-    if not name:
-        continue
+    # Get the base directory
+    base_dir = os.path.dirname(os.path.abspath(__file__))
     
-    # Try to find a matching CV file
-    found = False
-    for cv_path in cv_files:
-        filename = os.path.basename(cv_path)
-        # Check various filename patterns
-        if (name.lower() in filename.lower() or 
-            name.lower().replace(" ", "_") in filename.lower() or
-            name.split()[0].lower() in filename.lower()):
+    # Add the original path
+    if not os.path.isabs(cv_path):
+        possible_paths.append(os.path.join(base_dir, cv_path))
+    else:
+        possible_paths.append(cv_path)
+        
+    # Try the extracted directory structure
+    filename = os.path.basename(cv_path)
+    
+    # Docker container paths (these are the most likely to work)
+    possible_paths.append("/app/media/CVs To Share June 2024/" + filename)
+    
+    # Also check in various locations
+    possible_paths.append(os.path.join(base_dir, "media", "CVs To Share June 2024", filename))
+    possible_paths.append(os.path.join(base_dir, "media", filename))
+    possible_paths.append(os.path.join("/app/media", filename))
+    
+    # Additionally, try to find by candidate name
+    if candidate_name:
+        candidate_name_clean = candidate_name.replace(" ", "_")
+        possible_paths.append(f"/app/media/CVs To Share June 2024/{candidate_name_clean}_CV.pdf")
+        possible_paths.append(f"/app/media/CVs To Share June 2024/{candidate_name_clean.split('_')[0]}_CV.pdf")
+    
+    # Check all paths
+    for path in possible_paths:
+        print(f"Checking path: {path}")
+        if os.path.exists(path):
+            print(f"Found CV file at: {path}")
+            return path
             
-            # Update the candidate record with the container path
-            container_path = f"/app/media/CVs To Share June 2024/{filename}"
-            collection.update_one(
-                {"_id": candidate["_id"]},
-                {"$set": {"CVPath": container_path}}
-            )
-            print(f"Updated {name} with CV path: {container_path}")
-            updated += 1
-            found = True
-            break
-    
-    if not found:
-        print(f"No CV found for candidate: {name}")
-        not_found += 1
-
-print(f"\nSummary:\n  - Updated {updated} candidate records\n  - Could not find CVs for {not_found} candidates")
+    # No valid path found
+    return None

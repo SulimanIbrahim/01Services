@@ -24,5 +24,3 @@ class User(BaseModel):
     _type: str
     access_token: str
     expires_at: datetime
-    
-    

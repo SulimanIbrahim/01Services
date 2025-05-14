@@ -168,7 +168,7 @@ const ProfileForm = () => {
       const photoPath = formData.Photo ? formData.Photo.name : 'default-photo.jpg';
       
       console.log('Using file paths:', { cvPath, photoPath });
-      
+
       // Prepare candidate data with file names
       const candidateData = {
         name: formData.name,
@@ -179,33 +179,34 @@ const ProfileForm = () => {
         years_of_experience: parseInt(formData.years_of_experience) || 0,
         specialization: formData.specialization,
         DOB: formData.DOB,
-        skills: formData.skills,
         CVPath: cvPath,
+        skills: formData.skills,
         Photo: photoPath,
         PhotoBack: photoPath
       };
-      
-      console.log('Submitting candidate data:', candidateData);
-      
-      // Basic form submission without AbortController
-      const response = await fetch('https://localhost/api/create_candidate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-          candidate: candidateData
-        })
-      });
+      // Upload files
+        const cvFile = formData.CV;
+        const candidate = new FormData();
+        candidate.append('data', JSON.stringify(candidateData));
+        candidate.append('file', cvFile);
+        const response = await fetch('https://localhost/api/create_candidate', {
+          method: 'POST',
+          body: candidate
+        });
+        if (!response.ok) {
+          console.log('Failed to upload CV:', response);
+          throw new Error('Failed to upload CV');
+        }
+        const cvData = await response.json();
+        console.log('CV uploaded successfully:', cvData);
       
       if (response.ok) {
-        const data = await response.json();
-        console.log('Server response:', data);
+        console.log('Server response:', response);
         
-        if (data.status === 'ok') {
+        if (response.status === 'ok') {
           setSuccess(true);
           setError('');
-          setSavedProfile(data.data);
+          setSavedProfile(response.data);
           
           // Redirect to workshops
           setTimeout(() => {
@@ -213,13 +214,12 @@ const ProfileForm = () => {
           }, 2000);
         } else {
           // API returned an error
-          setError(data.error || 'Unknown error occurred');
+          setError(response.error || 'Unknown error occurred');
           setSuccess(false);
         }
       } else {
         // Not OK status (non-2xx)
-        const errorText = await response.text();
-        throw new Error(`Server returned ${response.status}: ${errorText}`);
+        throw new Error('Server returned non-2xx status');
       }
     } catch (err) {
       console.error('Profile submission error:', err);
