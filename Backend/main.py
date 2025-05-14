@@ -1,15 +1,13 @@
 import uvicorn
-import os
 import dotenv
 from models import Candidate, User
 from pymongo import MongoClient
-from fastapi import FastAPI, HTTPException, status
+from fastapi import FastAPI, HTTPException, status, File, UploadFile, Form
 import uvicorn
 from pydantic import BaseModel
 from typing import Optional, List
 from datetime import datetime, timedelta
 from fastapi.middleware.cors import CORSMiddleware
-import os
 import sys
 import uuid
 import pymongo
@@ -23,6 +21,7 @@ from fastapi import Depends
 from auth import JWTHandler, get_current_user
 import random
 import string
+from update_cv_paths import resolve_cv_path
 
 dotenv.load_dotenv()
 
@@ -113,19 +112,30 @@ async def get_candidate(request: dict):
         return {"status": "error", "error": str(e)}
 
 @app.post("/api/create_candidate")
-async def create_candidate(request: dict):
+async def create_candidate(
+    data: str = Form(...),
+    file: UploadFile = File(...)
+):
     try:
-        candidate = request.get("candidate")
-
-        # Validate that candidate data is provided
-        if not candidate:
+        request = Candidate.parse_raw(data)
+        if not request:
+            print("No candidate data provided")
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Candidate data is required")
 
         # Validate the candidate data using the Candidate Pydantic model
-        candidate_obj = Candidate(**candidate)  # Will raise error if any fields are missing or invalid
+        candidate_obj = Candidate(**request.dict())
         if MONGO_DB["candidates"].find_one({"name": candidate_obj.name}):
+            print("Candidate already exists")
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Candidate already exists")
         # Insert the candidate data into MongoDB
+        # print("Inserting candidate data:", candidate_obj.dict())
+        cv_path = ''.join(["/app/media/", file.filename])
+        print(f"Uploading CV to: {cv_path}")
+        with open(cv_path, "wb") as f:
+            f.write(file.file.read())
+        if not cv_path:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="CV file not found")
+        candidate_obj.CVPath = cv_path
         MONGO_DB["candidates"].insert_one(candidate_obj.dict())
 
         return {"status": "ok", "data": candidate_obj.dict()}
@@ -183,7 +193,7 @@ async def search_candidate(request: dict):
     except Exception as e:
         # Handle unexpected errors
         return {"status": "error", "error": str(e)}
-        
+
 @app.post("/api/mongo/download_cv")
 async def download_cv(request: dict):
     try:
@@ -228,49 +238,6 @@ async def download_cv(request: dict):
         if not cv_path:
             return {"status": "error", "error": "No CV path available for this candidate"}
         
-        # Helper function to resolve the actual file path with fallbacks
-        def resolve_cv_path(cv_path, candidate_name=None):
-            import os
-            
-            # These are the possible locations to check for CV files
-            possible_paths = []
-            
-            # Get the base directory
-            base_dir = os.path.dirname(os.path.abspath(__file__))
-            
-            # Add the original path
-            if not os.path.isabs(cv_path):
-                possible_paths.append(os.path.join(base_dir, cv_path))
-            else:
-                possible_paths.append(cv_path)
-                
-            # Try the extracted directory structure
-            filename = os.path.basename(cv_path)
-            
-            # Docker container paths (these are the most likely to work)
-            possible_paths.append("/app/media/CVs To Share June 2024/" + filename)
-            
-            # Also check in various locations
-            possible_paths.append(os.path.join(base_dir, "media", "CVs To Share June 2024", filename))
-            possible_paths.append(os.path.join(base_dir, "media", filename))
-            possible_paths.append(os.path.join("/app/media", filename))
-            
-            # Additionally, try to find by candidate name
-            if candidate_name:
-                candidate_name_clean = candidate_name.replace(" ", "_")
-                possible_paths.append(f"/app/media/CVs To Share June 2024/{candidate_name_clean}_CV.pdf")
-                possible_paths.append(f"/app/media/CVs To Share June 2024/{candidate_name_clean.split('_')[0]}_CV.pdf")
-            
-            # Check all paths
-            for path in possible_paths:
-                print(f"Checking path: {path}")
-                if os.path.exists(path):
-                    print(f"Found CV file at: {path}")
-                    return path
-                    
-            # No valid path found
-            return None
-        
         # Use the helper function to resolve the file path
         cv_file_path = resolve_cv_path(cv_path, candidate.get("name"))
         
@@ -301,6 +268,48 @@ async def download_cv(request: dict):
         return {"status": "error", "error": e.detail}
     except Exception as e:
         # Handle unexpected errors
+        return {"status": "error", "error": str(e)}
+
+
+@app.post("/api/upload_cv")
+async def upload_cv(token: str = Form(...), cv: UploadFile = File(...)):
+    try:
+        # token = request.get("token")
+        if not token:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+            
+        # Try to decode the token to check validity and get user_type
+        try:
+            payload = JWTHandler().decode_token(token)
+            user_type = payload.get("user_type", "student")
+        except Exception:
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
+            
+        # For student tokens, don't check in users collection
+        if user_type != "student":
+            print("Invalid user type", user_type)
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+            # For regular users, verify in database
+        user = MONGO_DB["users"].find_one({"access_token": token})
+        if not user:
+            print("Invalid credentials")
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials")
+            
+        # Check expiry if applicable
+        if "expires_at" in user and user["expires_at"] < datetime.now():
+            MONGO_DB["users"].delete_one({"access_token": token})
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Account expired")
+        # add the uploaded cv to the mounted directory
+        cv_path = ''.join(["/app/media/", cv.filename])
+        print(f"Uploading CV to: {cv_path}")
+        with open(cv_path, "wb") as f:
+            f.write(cv.file.read())
+        if not cv_path:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="CV file not found")
+        MONGO_DB["users"].update_one({"_id": user["_id"]}, {"$set": {"CVPath": cv_path}})
+        print(f"Updated CV path for user: {user.get('username')}")
+        return {"status": "ok", "data": {"cv_path": cv_path}}
+    except Exception as e:
         return {"status": "error", "error": str(e)}
 
 @app.post("/api/generate_visitor_account")
@@ -452,7 +461,8 @@ async def student_login(request: dict):
         
         # We don't store student tokens in the regular users collection
         # They are handled separately by the student portal authentication system
-        
+        MONGO_DB["users"].insert_one({"username": username, "access_token": token, "_type": "student"})
+        print("Student logged in successfully")
         return {"status": "ok", "data": {"token": token, "user_type": "student"}}
     except HTTPException as e:
         return {"status": "error", "error": e.detail}
