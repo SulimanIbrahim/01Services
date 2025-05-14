@@ -1,0 +1,159 @@
+.adminAuthContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #123458 0%, #034C53 100%);
+  padding: 20px;
+}
+
+.adminAuthCard {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 500px;
+  padding: 30px;
+  transition: transform 0.3s ease;
+}
+
+.adminAuthCard:hover {
+  transform: translateY(-5px);
+}
+
+.adminAuthHeader {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.adminIcon {
+  font-size: 3rem;
+  color: #123458;
+  margin-bottom: 20px;
+}
+
+.adminAuthHeader h1 {
+  margin: 0 0 10px;
+  color: #123458;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.adminAuthHeader p {
+  color: #666;
+  margin: 0;
+}
+
+.errorMessage {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.adminAuthForm {
+  margin-bottom: 20px;
+}
+
+.formGroup {
+  margin-bottom: 20px;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: #333;
+}
+
+.inputWithIcon {
+  position: relative;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #123458;
+}
+
+.inputWithIcon input {
+  width: 100%;
+  padding: 12px 12px 12px 40px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.inputWithIcon input:focus {
+  outline: none;
+  border-color: #123458;
+  box-shadow: 0 0 0 3px rgba(18, 52, 88, 0.1);
+}
+
+.adminLoginButton {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(to right, #123458, #034C53);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.adminLoginButton:hover {
+  background: linear-gradient(to right, #0f2a47, #023c43);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.adminLoginButton:disabled {
+  background: #cccccc;
+  cursor: not-allowed;
+}
+
+.adminAuthFooter {
+  text-align: center;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid #eee;
+}
+
+.adminAuthFooter p {
+  color: #666;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
+}
+
+.regularLoginLink {
+  color: #123458;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.regularLoginLink:hover {
+  color: #034C53;
+  text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+  .adminAuthCard {
+    padding: 20px;
+  }
+  
+  .adminIcon {
+    font-size: 2.5rem;
+  }
+  
+  .adminAuthHeader h1 {
+    font-size: 1.5rem;
+  }
+}

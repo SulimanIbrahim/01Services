@@ -35,7 +35,7 @@ frontend:
 	docker exec -it frontend /bin/sh
 
 database:
-	docker exec -it mongo /bin/sh
+	docker exec -it mongodb /bin/sh
 
 nginx:
 	docker exec -it nginx /bin/sh

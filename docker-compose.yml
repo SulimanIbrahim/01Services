@@ -9,6 +9,7 @@ services:
       - "8000"
     volumes:
       - ./Backend:/app
+      - ./Backend/media:/app/media
     env_file:
       - .env
     networks:
@@ -48,7 +49,7 @@ services:
       - "3000"
     volumes:
       - ./Frontend:/frontend
-      - /frontend/node_modules
+      - frontend_node_modules:/frontend/node_modules
     networks:
       - services
     healthcheck:

@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import { getAuthToken } from '../../../utils/auth';
 
 // Backend API base URL
 const API_BASE_URL = 'https://localhost';
@@ -31,13 +32,24 @@ const useCandidateStore = create((set, get) => ({
     try {
       set({ isLoading: true, error: null });
       
+      // Get auth token from cookie
+      const token = getAuthToken();
+      
+      if (!token) {
+        throw new Error('Authentication required. Please log in.');
+      }
+      
       // Use the /api/mongo/get_candidate endpoint
       const response = await fetch(`${API_BASE_URL}/api/mongo/get_candidate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify(specialization ? { specialization } : {})
+        body: JSON.stringify({
+          token,
+          ...(specialization ? { specialization } : {})
+        }),
+        credentials: 'include'
       });
 
       if (!response.ok) {
@@ -93,13 +105,24 @@ const useCandidateStore = create((set, get) => ({
         return;
       }
 
+      // Get auth token from cookie
+      const token = getAuthToken();
+      
+      if (!token) {
+        throw new Error('Authentication required. Please log in.');
+      }
+      
       // Use the /api/search_candidate endpoint
       const response = await fetch(`${API_BASE_URL}/api/search_candidate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ query })
+        body: JSON.stringify({ 
+          token,
+          query 
+        }),
+        credentials: 'include'
       });
 
       if (!response.ok) {
@@ -133,13 +156,24 @@ const useCandidateStore = create((set, get) => ({
     try {
       set({ isLoading: true, error: null });
       
+      // Get auth token from cookie
+      const token = getAuthToken();
+      
+      if (!token) {
+        throw new Error('Authentication required. Please log in.');
+      }
+      
       // Use the /api/create_candidate endpoint
       const response = await fetch(`${API_BASE_URL}/api/create_candidate`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
         },
-        body: JSON.stringify({ candidate: candidateData })
+        body: JSON.stringify({ 
+          token,
+          candidate: candidateData 
+        }),
+        credentials: 'include'
       });
 
       if (!response.ok) {
@@ -166,4 +200,4 @@ const useCandidateStore = create((set, get) => ({
   }
 }));
 
-export default useCandidateStore; 
+export default useCandidateStore;

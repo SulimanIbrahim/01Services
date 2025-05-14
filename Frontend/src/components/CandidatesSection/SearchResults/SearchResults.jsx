@@ -4,6 +4,7 @@ import FilterBar from './FilterBar';
 import styles from './SearchResults.module.css';
 import { FaUserCircle, FaSearch, FaDownload, FaFilter , FaEye} from 'react-icons/fa';
 import useCandidateStore from '../store/useCandidateStore';
+import { getAuthToken } from '../../../utils/auth';
 
 const SearchResults = () => {
   const location = useLocation();
@@ -210,11 +211,191 @@ const SearchResults = () => {
     handleFilterChange(newFilters);
   };
 
-  // Handle CV download
-  const handleDownloadCV = (e) => {
-    e.stopPropagation();
-    alert('CV download functionality would be implemented here');
-    // In a real app, this would trigger the download of the CV file
+  // Handle CV preview with iframe
+  const handleDownloadCV = async (candidate) => {
+    // Create a status indicator that will be shown during the process
+    const downloadStatusId = `preview-${candidate._id}`;
+    const downloadDiv = document.createElement('div');
+    downloadDiv.id = downloadStatusId;
+    downloadDiv.style.position = 'fixed';
+    downloadDiv.style.bottom = '20px';
+    downloadDiv.style.right = '20px';
+    downloadDiv.style.padding = '10px';
+    downloadDiv.style.backgroundColor = '#034C53';
+    downloadDiv.style.color = 'white';
+    downloadDiv.style.borderRadius = '5px';
+    downloadDiv.style.zIndex = '1000';
+    
+    try {
+      console.log('Starting CV preview for candidate:', candidate);
+      
+      // Get auth token from cookie
+      const token = getAuthToken();
+      
+      if (!token) {
+        alert('Authentication required. Please log in to view CVs.');
+        navigate('/');
+        return;
+      }
+      
+      // Show loading indicator
+      downloadDiv.textContent = `Preparing CV for ${candidate.name}...`;
+      document.body.appendChild(downloadDiv);
+      
+      // Generate URL for PDF streaming
+      const apiUrl = `/api/mongo/download_cv`;
+      
+      // Create a modal for PDF preview
+      const modal = document.createElement('div');
+      modal.style.position = 'fixed';
+      modal.style.top = '0';
+      modal.style.left = '0';
+      modal.style.width = '100%';
+      modal.style.height = '100%';
+      modal.style.backgroundColor = 'rgba(0, 0, 0, 0.7)';
+      modal.style.zIndex = '1500';
+      modal.style.display = 'flex';
+      modal.style.flexDirection = 'column';
+      modal.style.alignItems = 'center';
+      modal.style.justifyContent = 'center';
+      
+      // Create modal header with close button
+      const modalHeader = document.createElement('div');
+      modalHeader.style.display = 'flex';
+      modalHeader.style.justifyContent = 'space-between';
+      modalHeader.style.alignItems = 'center';
+      modalHeader.style.width = '90%';
+      modalHeader.style.padding = '10px';
+      modalHeader.style.backgroundColor = '#F2EFE7';
+      modalHeader.style.borderTopLeftRadius = '8px';
+      modalHeader.style.borderTopRightRadius = '8px';
+      
+      // Title
+      const modalTitle = document.createElement('div');
+      modalTitle.textContent = `${candidate.name}'s CV`;
+      modalTitle.style.fontWeight = 'bold';
+      modalTitle.style.color = '#034C53';
+      modalHeader.appendChild(modalTitle);
+      
+      // Close button
+      const closeButton = document.createElement('button');
+      closeButton.textContent = 'X';
+      closeButton.style.background = 'none';
+      closeButton.style.border = 'none';
+      closeButton.style.fontSize = '24px';
+      closeButton.style.cursor = 'pointer';
+      closeButton.style.color = '#034C53';
+      closeButton.onclick = () => document.body.removeChild(modal);
+      modalHeader.appendChild(closeButton);
+      
+      // Download button
+      const downloadButton = document.createElement('button');
+      downloadButton.textContent = 'Download';
+      downloadButton.style.backgroundColor = '#034C53';
+      downloadButton.style.color = 'white';
+      downloadButton.style.border = 'none';
+      downloadButton.style.padding = '5px 10px';
+      downloadButton.style.borderRadius = '4px';
+      downloadButton.style.marginRight = '10px';
+      downloadButton.style.cursor = 'pointer';
+      modalHeader.insertBefore(downloadButton, closeButton);
+      
+      // Create iframe for PDF
+      const iframe = document.createElement('iframe');
+      iframe.style.width = '90%';
+      iframe.style.height = '85%';
+      iframe.style.border = 'none';
+      iframe.style.backgroundColor = 'white';
+      
+      // Add components to modal
+      modal.appendChild(modalHeader);
+      modal.appendChild(iframe);
+      
+      // Add modal to body
+      document.body.appendChild(modal);
+      
+      // Make API request to get the PDF file
+      const response = await fetch(apiUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ 
+          token,
+          id: candidate._id 
+        }),
+        credentials: 'include'
+      });
+      
+      if (!response.ok) {
+        const errorText = await response.text();
+        console.error('Server error:', errorText);
+        throw new Error(`Failed to load CV. Status: ${response.status}`);
+      }
+      
+      // Create a blob URL from the response
+      const blob = await response.blob();
+      const blobUrl = URL.createObjectURL(blob);
+      
+      // Set the iframe source to the blob URL
+      iframe.src = blobUrl;
+      console.log('PDF loaded into iframe');
+      
+      // Set up download button
+      downloadButton.onclick = () => {
+        const link = document.createElement('a');
+        link.href = blobUrl;
+        link.download = `${candidate.name}_CV.pdf`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      };
+      
+      // Success! Update the status indicator
+      downloadDiv.style.backgroundColor = '#4CAF50';
+      downloadDiv.textContent = `CV for ${candidate.name} opened successfully`;
+      
+      // Remove the status div after 3 seconds
+      setTimeout(() => {
+        if (document.body.contains(downloadDiv)) {
+          document.body.removeChild(downloadDiv);
+        }
+      }, 3000);
+      
+      // Clean up the blob URL when the modal is closed
+      closeButton.addEventListener('click', () => {
+        URL.revokeObjectURL(blobUrl);
+      });
+      
+      console.log('CV preview initiated successfully');
+      
+    } catch (error) {
+      console.error('Error in handleDownloadCV:', error);
+      
+      // Show error in the iframe if it exists
+      const existingIframe = document.querySelector('iframe');
+      if (existingIframe) {
+        existingIframe.style.padding = '20px';
+        existingIframe.style.backgroundColor = '#f8d7da';
+        existingIframe.srcdoc = `<div style="color:#721c24; padding:20px; text-align:center;">
+          <h3>Error Loading PDF</h3>
+          <p>${error.message}</p>
+        </div>`;
+      }
+      
+      // Update status indicator with error
+      if (document.body.contains(downloadDiv)) {
+        downloadDiv.style.backgroundColor = '#F44336';
+        downloadDiv.textContent = `Error loading CV: ${error.message}`;
+        setTimeout(() => document.body.contains(downloadDiv) && document.body.removeChild(downloadDiv), 3000);
+      } else {
+        // If the status indicator wasn't added to the DOM yet, add it now
+        downloadDiv.style.backgroundColor = '#F44336';
+        downloadDiv.textContent = `Error: ${error.message}`;
+        document.body.appendChild(downloadDiv);
+        setTimeout(() => document.body.contains(downloadDiv) && document.body.removeChild(downloadDiv), 3000);
+      }
+    }
   };
 
   const handleFilterChange = (newFilters) => {
@@ -294,14 +475,17 @@ const SearchResults = () => {
 
   return (
     <div className={styles.container}>
-      <div className={styles.header}>
+      {/* <div className={styles.header}>
         <button onClick={handleBack} className={styles.backButton}>
           <span>←</span> Back to Home
         </button>
       </div>
-      
+       */}
       {/* Search and Filter Section */}
       <div className={styles.searchAndFilterSection}>
+      <button onClick={handleBack} className={styles.backButton}>
+          <span>←</span> Back to Home
+        </button>
         <div className={styles.searchFilterContainer}>
           <div className={styles.searchContainer}>
             <form className={styles.searchForm} onSubmit={handleSearch}>
@@ -439,6 +623,20 @@ const SearchResults = () => {
                       <h3 className={styles.cardName}>{candidate.name}</h3>
                       <p className={styles.cardRole}>{candidate.specialization}</p>
                       <p className={styles.cardExperience}>{candidate.years_of_experience}+ years • {candidate.nationality}</p>
+                      
+                      {/* Skills circles */}
+                      {candidate.skills && candidate.skills.length > 0 && (
+                        <div className={styles.skillsContainer}>
+                          {candidate.skills.slice(0, 3).map((skill, index) => (
+                            <span key={index} className={styles.skillCircle}>
+                              {skill}
+                            </span>
+                          ))}
+                          {candidate.skills.length > 3 && (
+                            <span className={styles.skillCircle}>+{candidate.skills.length - 3}</span>
+                          )}
+                        </div>
+                      )}
                     </div>
                     <button 
                       className={styles.downloadButton}
@@ -476,6 +674,17 @@ const SearchResults = () => {
                     <div className={styles.roleBadge}>
                       {selectedCandidate.specialization}
                     </div>
+                    
+                    {/* Skills circles in preview */}
+                    {/* {selectedCandidate.skills && selectedCandidate.skills.length > 0 && (
+                      <div className={styles.previewSkillsContainer}>
+                        {selectedCandidate.skills.map((skill, index) => (
+                          <span key={index} className={styles.previewSkillCircle}>
+                            {skill}
+                          </span>
+                        ))}
+                      </div>
+                    )} */}
                   </div>
                 </div>
               </div>
@@ -518,6 +727,20 @@ const SearchResults = () => {
                         <span className={styles.infoLabel}>Education</span>
                         <span className={styles.infoValue}>{selectedCandidate.education}</span>
                       </div>
+                      
+                      {/* Skills section */}
+                      {selectedCandidate.skills && selectedCandidate.skills.length > 0 && (
+                        <div className={styles.infoItem} style={{ gridColumn: '1 / span 2', marginTop: '10px' }}>
+                          <span className={styles.infoLabel}>Skills</span>
+                          <div className={styles.previewSkillsContainer} style={{ marginTop: '8px' }}>
+                            {selectedCandidate.skills.map((skill, index) => (
+                              <span key={index} className={styles.previewSkillCircle}>
+                                {skill}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                       <div className={styles.infoItem}>
                         <span className={styles.infoLabel}>Nationality</span>
                         <span className={styles.infoValue}>{selectedCandidate.nationality}</span>

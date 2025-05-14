@@ -2,8 +2,6 @@ FROM node:18-alpine
 
 WORKDIR /frontend
 
-# COPY . /app
-COPY package.json ./
 
 # For initial build, copy package.json and package-lock.json
 COPY package*.json ./

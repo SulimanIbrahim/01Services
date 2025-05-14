@@ -23,9 +23,9 @@ class JWTHandler:
         self.secret_key = JWT_SECRET
         self.algorithm = JWT_ALGORITHM
 
-    def encode_token(self, username, token_type="access"):
+    def encode_token(self, username, user_type="regular", token_type="access"):
         """
-        Generate a JWT token with username as the subject
+        Generate a JWT token with username as the subject and user_type to distinguish between students and regular users
         """
         # Set appropriate expiration time based on token type
         expires_delta = timedelta(days=ACCESS_TOKEN_EXPIRE_DAYS)
@@ -36,7 +36,8 @@ class JWTHandler:
             "sub": username,
             "exp": expire,
             "iat": datetime.utcnow(),
-            "type": token_type
+            "type": token_type,
+            "user_type": user_type  # Add user_type to distinguish between students and regular users
         }
         
         # Create the JWT token
@@ -56,7 +57,7 @@ class JWTHandler:
                     detail="Token has expired",
                     headers={"WWW-Authenticate": "Bearer"},
                 )
-            return payload["sub"]  # Return the username
+            return payload  # Return the full payload with username and user_type
         except jwt.PyJWTError:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
@@ -67,11 +68,12 @@ class JWTHandler:
 # Dependency to be used in protected routes
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
     token = credentials.credentials
-    username = JWTHandler().decode_token(token)
-    if not username:
+    payload = JWTHandler().decode_token(token)
+    if not payload:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid authentication credentials",
             headers={"WWW-Authenticate": "Bearer"},
         )
-    return username
+    # Return the full payload with username (sub) and user_type
+    return payload
