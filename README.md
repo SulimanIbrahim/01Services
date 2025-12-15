@@ -194,6 +194,60 @@ Because Nginx generates a **self-signed certificate**, your browser will likely 
 
 ---
 
+## API Reference (FastAPI)
+
+Most endpoints follow a consistent envelope: `{ "status": "ok" | "error", "data": ..., "error": ... }`.
+Success responses include `status: "ok"` with a `data` payload (object or list depending on the endpoint) and omit `error`.
+Error responses include `status: "error"` with an `error` message and omit `data`. A few endpoints may return additional fields for compatibility.
+
+Examples:
+```json
+{ "status": "ok", "data": { "token": "..." } }
+{ "status": "error", "error": "Invalid credentials" }
+```
+JWTs for API authentication are issued by the backend using `JWT_SECRET`, `JWT_ALGORITHM` (default: `HS256`), and `ACCESS_TOKEN_EXPIRE_DAYS` (expiration in days, default: 30) from the `.env` file. Use a strong, randomly generated `JWT_SECRET`. Rotate tokens/secrets regularly in production.
+
+### Authentication & session
+> **Warning:** Tokens must be included in JSON request bodies or multipart form fields. Standard `Authorization` headers are not currently supported—this is a known limitation and less secure for production because bodies are more likely to be logged. Mitigate by filtering sensitive fields from logs and avoiding body logging in production.
+- `POST /api/generate_visitor_account` – create a visitor account with `{ "username": "<name>", "days": <int> }`; returns `{ "status": "ok", "data": { "user": { "username": "...", "password": "...", "expires_at": "..." } } }`.
+- `POST /api/login` – `{ "username": "...", "password": "..." }` → `{ token, user_type }`.
+- `POST /api/student/login` – student-scoped token for the given credentials.
+- `POST /api/is_logged_in` – `{ "token": "..." }` → `{ is_logged_in, user_type }`.
+- `POST /api/logout` – invalidate a regular user token; student tokens simply return success.
+- `POST /api/student/logout` – validate and clear a student token on the client side.
+
+### Candidate data
+- `POST /api/mongo/get_candidate` – body `{ "token": "...", "specialization": "<optional>" }`; returns `{ "status": "ok", "data": [candidate, ...] }` (filtered when specialization is provided). Requires a valid token (student tokens allowed).
+- `POST /api/mongo/search_candidate` – body `{ "token": "...", "query": "<optional search text>" }`; regex search across name/email/phone/education/specialization, falls back to `get_candidate` when `query` is empty.
+- `POST /api/mongo/download_cv` – body `{ "token": "...", "id": "<candidate_id>" }`; streams the candidate PDF (also exposed under `/api/static/`).
+- `POST /api/create_candidate` – multipart form with:
+  - `data`: JSON string matching the `Candidate` model fields (e.g. `name`, `email`, `nationality`, `phone`, `education`, `years_of_experience`, `specialization`, `DOB` in `YYYY-MM-DD` format). The optional fields `Photo` and `PhotoBack` must use exact capitalization to match existing dataset keys; this legacy casing is kept for compatibility with existing records.
+  - `skills` is an array of strings. Example:
+    ```json
+    {
+      "name": "Alice",
+      "email": "alice@example.com",
+      "specialization": "Backend",
+      "skills": ["Python", "SQL"],
+      "Photo": "path/to/photo.jpg",
+      "PhotoBack": "path/to/photo_back.jpg"
+    }
+    ```
+    (Omit `Photo`/`PhotoBack` if you do not store images.)
+  - `file`: the CV upload
+  Adds a new candidate and stores the uploaded CV.
+- `POST /api/upload_cv` – multipart form with `token` and `cv` fields (`cv` is the file field name).
+  - Authorization: only student tokens accepted; other token types receive a 401 even if otherwise valid.
+  - Validation: intended for PDF uploads; no app-level size/type checks (still subject to server limits). Add validation before exposing publicly.
+  - Response: `{ "status": "ok", "data": { "cv_path": "..." } }` on success.
+
+### Health & utility
+- `GET /api/` – greeting message.
+- `GET /api/health` – liveness probe.
+- `GET /api/mongo` – checks MongoDB connectivity.
+
+---
+
 ## Development (Running Services Individually)
 
 While Docker Compose is the recommended way to run the stack, you can work on services individually.
