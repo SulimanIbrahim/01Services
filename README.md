@@ -194,6 +194,35 @@ Because Nginx generates a **self-signed certificate**, your browser will likely 
 
 ---
 
+## API Reference (FastAPI)
+
+Most endpoints return `{ "status": "ok" | "error", "data"?: ..., "error"?: ... }`.
+JWTs are issued by the backend using `JWT_SECRET`, `JWT_ALGORITHM`, and `ACCESS_TOKEN_EXPIRE_DAYS` from the `.env` file.
+
+### Authentication & session
+- `POST /api/generate_visitor_account` – create a visitor account with `{ "username": "<name>", "days": <int> }`, returns generated password and expiry.
+- `POST /api/login` – `{ "username": "...", "password": "..." }` → `{ token, user_type }`.
+- `POST /api/student/login` – student-scoped token for the given credentials.
+- `POST /api/is_logged_in` – `{ "token": "..." }` → `{ is_logged_in, user_type }`.
+- `POST /api/logout` – invalidate a regular user token; student tokens simply return success.
+- `POST /api/student/logout` – validate and clear a student token on the client side.
+
+### Candidate data
+- `POST /api/mongo/get_candidate` – body `{ "token": "...", "specialization"?: "..." }`; returns all candidates or filtered by specialization. Requires a valid token (student tokens allowed).
+- `POST /api/mongo/search_candidate` – body `{ "token": "...", "query"?: "search text" }`; regex search across name/email/phone/education/specialization, falls back to `get_candidate` when `query` is empty.
+- `POST /api/mongo/download_cv` – body `{ "token": "...", "id": "<candidate_id>" }`; streams the candidate PDF (also exposed under `/api/static/`).
+- `POST /api/create_candidate` – multipart form with `data` (JSON string matching the `Candidate` model fields: `name`, `email`, `nationality`, `phone`, `education`, `years_of_experience`, `specialization`, `skills[]`, `DOB`, optional `Photo`/`PhotoBack`) and `file` (CV upload). Adds a new candidate and stores the uploaded CV.
+- `POST /api/upload_cv` – multipart form `{ token, cv }`; student-only tokens can attach/update their own CV path.
+
+### Health & utility
+- `GET /api/` – greeting message.
+- `GET /api/health` – liveness probe.
+- `GET /api/mongo` – checks MongoDB connectivity.
+
+> Tip: All protected endpoints expect the `token` field in the JSON body or multipart form data; headers-based auth is not required by this implementation.
+
+---
+
 ## Development (Running Services Individually)
 
 While Docker Compose is the recommended way to run the stack, you can work on services individually.
